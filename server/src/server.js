@@ -7,7 +7,7 @@ const path = require('path');
 dotenv.config({ path: path.join(__dirname, '..', '.env') });
 
 const { connectDB, getDBStatus } = require('./config/db');
-const { isOpenAIConfigured } = require('./config/openai');
+const { isOpenAIConfigured, getAIProvider, getModelName } = require('./config/openai');
 const { optionalAuth } = require('./middleware/authMiddleware');
 const aiRoutes = require('./routes/aiRoutes');
 const workoutRoutes = require('./routes/workoutRoutes');
@@ -34,7 +34,9 @@ app.get('/api/health', (req, res) => {
     timestamp: new Date().toISOString(),
     service: 'TrackIt API',
     mongoConnected: getDBStatus(),
-    openaiReady: isOpenAIConfigured(),
+    aiReady: isOpenAIConfigured(),
+    aiProvider: getAIProvider() || 'offline-fallback',
+    aiModel: getModelName(),
   });
 });
 
@@ -64,7 +66,13 @@ const startServer = () => {
     console.log(`🚀 TrackIt API Server running on port ${PORT}`);
     console.log(`   Health Check: http://localhost:${PORT}/api/health`);
     console.log(`   MongoDB: Connecting...`);
-    console.log(`   OpenAI: ${isOpenAIConfigured() ? 'Configured' : 'Smart fallback parser ready'}`);
+    console.log(
+      `   AI Engine: ${
+        isOpenAIConfigured()
+          ? `${(getAIProvider() || 'AI').toUpperCase()} (${getModelName()})`
+          : 'Smart fallback parser ready'
+      }`
+    );
     console.log(`=========================================`);
   });
 

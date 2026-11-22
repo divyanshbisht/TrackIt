@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { z } = require('zod');
 const { zodResponseFormat } = require('openai/helpers/zod');
-const { openai, isOpenAIConfigured } = require('../config/openai');
+const { openai, isOpenAIConfigured, getModelName, getAIProvider } = require('../config/openai');
 const Workout = require('../models/Workout');
 const PersonalRecord = require('../models/PersonalRecord');
 const { getDBStatus } = require('../config/db');
@@ -372,11 +372,14 @@ exports.parseWorkout = async (req, res) => {
       return res.status(400).json({ error: 'rawInput string is required' });
     }
 
-    // Check if OpenAI is configured and available
+    // Check if AI client is configured and available (Groq or OpenAI)
     if (isOpenAIConfigured()) {
       try {
+        const activeModel = getModelName();
+        const activeProvider = getAIProvider();
+
         const response = await openai.beta.chat.completions.parse({
-          model: 'gpt-4o-mini',
+          model: activeModel,
           messages: [
             { role: 'system', content: SYSTEM_PROMPT },
             { role: 'user', content: rawInput.trim() },
@@ -389,14 +392,14 @@ exports.parseWorkout = async (req, res) => {
         if (routine && routine.exercises && routine.exercises.length > 0) {
           return res.status(200).json({
             success: true,
-            source: 'openai-gpt-4o-mini',
+            source: `${activeProvider}-${activeModel}`,
             data: routine,
           });
         }
-      } catch (openAiErr) {
+      } catch (aiErr) {
         console.warn(
-          '[OpenAI Error] Parsing failed with OpenAI, falling back to smart local parser:',
-          openAiErr.message
+          '[AI Error] Parsing failed with cloud model, falling back to smart local parser:',
+          aiErr.message
         );
       }
     }
@@ -692,8 +695,11 @@ ${historySummaryText}
 Analyze this historical data and provide structured coaching insights, plateau detection, volume balance advice, and tactical target for today's ${activeSplit}.
 `;
 
+        const activeModel = getModelName();
+        const activeProvider = getAIProvider();
+
         const response = await openai.beta.chat.completions.parse({
-          model: 'gpt-4o-mini',
+          model: activeModel,
           messages: [
             { role: 'system', content: COACH_SYSTEM_PROMPT },
             { role: 'user', content: prompt },
@@ -706,14 +712,14 @@ Analyze this historical data and provide structured coaching insights, plateau d
         if (insights) {
           return res.status(200).json({
             success: true,
-            source: 'openai-gpt-4o-mini',
+            source: `${activeProvider}-${activeModel}`,
             data: insights,
           });
         }
-      } catch (openAiErr) {
+      } catch (aiErr) {
         console.warn(
-          '[OpenAI Coach Error] Falling back to rule-based coach engine:',
-          openAiErr.message
+          '[AI Coach Error] Falling back to rule-based coach engine:',
+          aiErr.message
         );
       }
     }
