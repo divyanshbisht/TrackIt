@@ -1,10 +1,19 @@
 # TrackIt 🏋️‍♂️
 
-> A minimalist, lightning-fast workout tracking application designed for progressive overload and split routine management. Built with React Native (Expo) and an Express/MongoDB full-stack backend.
+> A minimalist, lightning-fast workout tracking application designed for progressive overload, split routine management, and AI strength coaching. Built with React Native (Expo) and an Express/MongoDB full-stack backend.
+
+🔗 **Live Web App**: [https://trackit-workout.vercel.app](https://trackit-workout.vercel.app)  
+⚡ **Live Backend API**: [https://trackit-4rla.onrender.com](https://trackit-4rla.onrender.com)
 
 ---
 
 ## ✨ Features
+
+- **🤖 AI Strength & Plateau Coach (Groq / Llama / OpenAI)**:
+  - Autonomous time-series analysis on historical MongoDB logs to detect stagnant lifts.
+  - Prescribes mathematical micro-loading progressions (+2.5kg or +1 rep) to break plateaus.
+  - Tally of Push vs. Pull vs. Legs volume balance to alert athletes to joint stability risks.
+  - Tactical progressive overload recommendations tailored to today's active split.
 
 - **⚡ Fast Set Logging**:
   - Live set tracking table with Set Type cycling: Regular (`R`), Warmup (`W`), Drop Set (`D`), and Failure (`F`).
@@ -96,3 +105,12 @@ cd ..
 node server/src/server.js
 ```
 Open **[http://localhost:5000](http://localhost:5000)** in your browser!
+
+### 6. Automated Testing & Demo Seeder
+```bash
+# Run the 8-point automated E2E test suite
+npm test
+
+# Seed 4 realistic historical workouts & PRs
+npm run seed
+```
