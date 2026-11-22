@@ -8,6 +8,8 @@
     "client"
   ],
   "scripts": {
+    "test": "node scripts/test_all_features.js",
+    "seed": "node scripts/seed_demo_data.js",
     "build": "npm --prefix client install && npm --prefix client run build && npm --prefix server install",
     "start": "node server/src/server.js",
     "dev:server": "cd server && npm run dev",
