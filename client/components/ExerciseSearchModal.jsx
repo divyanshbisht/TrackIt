@@ -53,22 +53,22 @@ export default function ExerciseSearchModal({ visible, onClose, onSelectExercise
           <View style={styles.header}>
             <View style={styles.headerTitleRow}>
               <View style={styles.iconBox}>
-                <Dumbbell size={18} color="#38BDF8" />
+                <Dumbbell size={18} color="#FF5A1F" />
               </View>
               <Text style={styles.title}>Exercise Library</Text>
             </View>
             <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
-              <X size={20} color="#94A3B8" />
+              <X size={20} color="#A1A1AA" />
             </TouchableOpacity>
           </View>
 
           {/* Search Bar */}
           <View style={styles.searchBar}>
-            <Search size={18} color="#64748B" />
+            <Search size={18} color="#71717A" />
             <TextInput
               style={styles.searchInput}
               placeholder="Search exercise or muscle..."
-              placeholderTextColor="#64748B"
+              placeholderTextColor="#71717A"
               value={query}
               onChangeText={setQuery}
               autoFocus={true}
@@ -76,7 +76,7 @@ export default function ExerciseSearchModal({ visible, onClose, onSelectExercise
             />
             {query.length > 0 && Platform.OS !== 'ios' && (
               <TouchableOpacity onPress={() => setQuery('')}>
-                <X size={16} color="#64748B" />
+                <X size={16} color="#71717A" />
               </TouchableOpacity>
             )}
           </View>
@@ -167,11 +167,11 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   modalContent: {
-    backgroundColor: '#0B0F17',
+    backgroundColor: '#09090B',
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     borderWidth: 1,
-    borderColor: '#222F43',
+    borderColor: 'rgba(255, 255, 255, 0.08)',
     maxHeight: '85%',
     maxWidth: 680,
     width: '100%',
@@ -184,7 +184,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     paddingVertical: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#151D2A',
+    borderBottomColor: '#121215',
   },
   headerTitleRow: {
     flexDirection: 'row',
@@ -195,26 +195,26 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 8,
-    backgroundColor: 'rgba(56, 189, 248, 0.12)',
+    backgroundColor: 'rgba(255, 90, 31, 0.12)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   title: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#F8FAFC',
+    color: '#FAFAFA',
   },
   closeBtn: {
     padding: 6,
     borderRadius: 8,
-    backgroundColor: '#151D2A',
+    backgroundColor: '#121215',
   },
   searchBar: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#151D2A',
+    backgroundColor: '#121215',
     borderWidth: 1,
-    borderColor: '#222F43',
+    borderColor: 'rgba(255, 255, 255, 0.08)',
     borderRadius: 10,
     marginHorizontal: 16,
     marginTop: 12,
@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
   },
   searchInput: {
     flex: 1,
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 15,
   },
   muscleListWrapper: {
@@ -239,21 +239,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 8,
-    backgroundColor: '#151D2A',
+    backgroundColor: '#121215',
     borderWidth: 1,
-    borderColor: '#222F43',
+    borderColor: 'rgba(255, 255, 255, 0.08)',
   },
   muscleChipActive: {
-    backgroundColor: '#38BDF8',
-    borderColor: '#38BDF8',
+    backgroundColor: '#FF5A1F',
+    borderColor: '#FF5A1F',
   },
   muscleChipText: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 12,
     fontWeight: '600',
   },
   muscleChipTextActive: {
-    color: '#0B0F17',
+    color: '#09090B',
     fontWeight: '800',
   },
   exerciseList: {
@@ -265,9 +265,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#151D2A',
+    backgroundColor: '#121215',
     borderWidth: 1,
-    borderColor: '#222F43',
+    borderColor: 'rgba(255, 255, 255, 0.08)',
     borderRadius: 12,
     padding: 12,
     marginBottom: 8,
@@ -277,7 +277,7 @@ const styles = StyleSheet.create({
     marginRight: 10,
   },
   exerciseRowName: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 15,
     fontWeight: '600',
     marginBottom: 4,
@@ -288,24 +288,24 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   muscleTag: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#1E1E24',
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 4,
   },
   muscleTagText: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 10,
     fontWeight: '600',
   },
   compoundTag: {
-    backgroundColor: 'rgba(56, 189, 248, 0.1)',
+    backgroundColor: 'rgba(255, 90, 31, 0.1)',
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 4,
   },
   compoundTagText: {
-    color: '#38BDF8',
+    color: '#FF5A1F',
     fontSize: 10,
     fontWeight: '600',
   },
@@ -316,20 +316,20 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   isolationTagText: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 10,
     fontWeight: '600',
   },
   addPill: {
-    backgroundColor: 'rgba(56, 189, 248, 0.15)',
+    backgroundColor: 'rgba(255, 90, 31, 0.15)',
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: 'rgba(56, 189, 248, 0.3)',
+    borderColor: 'rgba(255, 90, 31, 0.3)',
   },
   addPillText: {
-    color: '#38BDF8',
+    color: '#FF5A1F',
     fontSize: 12,
     fontWeight: '700',
   },
@@ -338,7 +338,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   emptyText: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 14,
   },
 });

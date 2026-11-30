@@ -121,7 +121,7 @@ export default function ManageSplitsModal({ visible, onClose }) {
           <View style={styles.header}>
             <View style={styles.headerTitleRow}>
               <View style={styles.iconBox}>
-                <Sliders size={18} color="#38BDF8" />
+                <Sliders size={18} color="#FF5A1F" />
               </View>
               <View>
                 <Text style={styles.title}>Manage Split Program</Text>
@@ -129,7 +129,7 @@ export default function ManageSplitsModal({ visible, onClose }) {
               </View>
             </View>
             <TouchableOpacity onPress={onClose} style={styles.closeBtn} activeOpacity={0.7}>
-              <X size={20} color="#94A3B8" />
+              <X size={20} color="#A1A1AA" />
             </TouchableOpacity>
           </View>
 
@@ -140,7 +140,7 @@ export default function ManageSplitsModal({ visible, onClose }) {
               style={[styles.tabBtn, activeTab === 'days' && styles.tabBtnActive]}
               activeOpacity={0.7}
             >
-              <Layers size={14} color={activeTab === 'days' ? '#38BDF8' : '#94A3B8'} />
+              <Layers size={14} color={activeTab === 'days' ? '#FF5A1F' : '#A1A1AA'} />
               <Text style={[styles.tabBtnText, activeTab === 'days' && styles.tabBtnTextActive]}>
                 My Split Days ({splitKeys.length})
               </Text>
@@ -151,7 +151,7 @@ export default function ManageSplitsModal({ visible, onClose }) {
               style={[styles.tabBtn, activeTab === 'presets' && styles.tabBtnActive]}
               activeOpacity={0.7}
             >
-              <Sparkles size={14} color={activeTab === 'presets' ? '#38BDF8' : '#94A3B8'} />
+              <Sparkles size={14} color={activeTab === 'presets' ? '#FF5A1F' : '#A1A1AA'} />
               <Text style={[styles.tabBtnText, activeTab === 'presets' && styles.tabBtnTextActive]}>
                 Program Presets
               </Text>
@@ -183,13 +183,13 @@ export default function ManageSplitsModal({ visible, onClose }) {
                               onChangeText={setRenamedText}
                               autoFocus
                               placeholder="Split Name"
-                              placeholderTextColor="#64748B"
+                              placeholderTextColor="#71717A"
                             />
                             <TouchableOpacity
                               onPress={() => handleSaveRename(key)}
                               style={styles.saveRenameBtn}
                             >
-                              <Check size={16} color="#10B981" />
+                              <Check size={16} color="#22C55E" />
                             </TouchableOpacity>
                           </View>
                         ) : (
@@ -217,7 +217,7 @@ export default function ManageSplitsModal({ visible, onClose }) {
                               disabled={idx === 0}
                               style={[styles.arrowBtn, idx === 0 && styles.arrowBtnDisabled]}
                             >
-                              <ChevronUp size={14} color={idx === 0 ? '#334155' : '#94A3B8'} />
+                              <ChevronUp size={14} color={idx === 0 ? '#27272A' : '#A1A1AA'} />
                             </TouchableOpacity>
                             <TouchableOpacity
                               onPress={() => reorderSplitDays(idx, idx + 1)}
@@ -229,7 +229,7 @@ export default function ManageSplitsModal({ visible, onClose }) {
                             >
                               <ChevronDown
                                 size={14}
-                                color={idx === splitKeys.length - 1 ? '#334155' : '#94A3B8'}
+                                color={idx === splitKeys.length - 1 ? '#27272A' : '#A1A1AA'}
                               />
                             </TouchableOpacity>
                           </View>
@@ -256,7 +256,7 @@ export default function ManageSplitsModal({ visible, onClose }) {
                       value={newDayName}
                       onChangeText={setNewDayName}
                       placeholder="e.g. Chest & Triceps, Cardio & Core"
-                      placeholderTextColor="#64748B"
+                      placeholderTextColor="#71717A"
                       onSubmitEditing={handleAddDay}
                     />
                     <TouchableOpacity
@@ -265,7 +265,7 @@ export default function ManageSplitsModal({ visible, onClose }) {
                       disabled={!newDayName.trim()}
                       activeOpacity={0.8}
                     >
-                      <Plus size={16} color="#0B0F17" strokeWidth={2.5} />
+                      <Plus size={16} color="#09090B" strokeWidth={2.5} />
                       <Text style={styles.addDayBtnText}>Add</Text>
                     </TouchableOpacity>
                   </View>
@@ -288,8 +288,8 @@ export default function ManageSplitsModal({ visible, onClose }) {
                   <Switch
                     value={startEmpty}
                     onValueChange={setStartEmpty}
-                    trackColor={{ false: '#1E293B', true: '#0284C7' }}
-                    thumbColor={startEmpty ? '#38BDF8' : '#64748B'}
+                    trackColor={{ false: '#1E1E24', true: '#0284C7' }}
+                    thumbColor={startEmpty ? '#FF5A1F' : '#71717A'}
                   />
                 </View>
 
@@ -305,7 +305,7 @@ export default function ManageSplitsModal({ visible, onClose }) {
                     >
                       <View style={styles.presetHeader}>
                         <View style={styles.presetTitleRow}>
-                          <Dumbbell size={16} color="#38BDF8" />
+                          <Dumbbell size={16} color="#FF5A1F" />
                           <Text style={styles.presetName}>{preset.name}</Text>
                         </View>
                         <View style={styles.dayCountBadge}>
@@ -333,7 +333,7 @@ export default function ManageSplitsModal({ visible, onClose }) {
           {/* Footer */}
           <View style={styles.footer}>
             <TouchableOpacity onPress={onClose} style={styles.doneBtn} activeOpacity={0.85}>
-              <Check size={16} color="#0B0F17" strokeWidth={2.5} />
+              <Check size={16} color="#09090B" strokeWidth={2.5} />
               <Text style={styles.doneBtnText}>Done</Text>
             </TouchableOpacity>
           </View>
@@ -355,10 +355,10 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 540,
     maxHeight: '90%',
-    backgroundColor: '#0F172A',
+    backgroundColor: '#121215',
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#1E293B',
+    borderColor: '#1E1E24',
     overflow: 'hidden',
     ...Platform.select({
       web: {
@@ -374,7 +374,7 @@ const styles = StyleSheet.create({
     paddingTop: 18,
     paddingBottom: 14,
     borderBottomWidth: 1,
-    borderBottomColor: '#1E293B',
+    borderBottomColor: '#1E1E24',
   },
   headerTitleRow: {
     flexDirection: 'row',
@@ -392,11 +392,11 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 17,
     fontWeight: '700',
-    color: '#F8FAFC',
+    color: '#FAFAFA',
   },
   subtitle: {
     fontSize: 12,
-    color: '#94A3B8',
+    color: '#A1A1AA',
     marginTop: 2,
   },
   closeBtn: {
@@ -405,9 +405,9 @@ const styles = StyleSheet.create({
   },
   tabBar: {
     flexDirection: 'row',
-    backgroundColor: '#162032',
+    backgroundColor: '#18181C',
     borderBottomWidth: 1,
-    borderBottomColor: '#1E293B',
+    borderBottomColor: '#1E1E24',
     padding: 6,
     gap: 8,
   },
@@ -421,17 +421,17 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   tabBtnActive: {
-    backgroundColor: '#0F172A',
+    backgroundColor: '#121215',
     borderWidth: 1,
-    borderColor: '#222F43',
+    borderColor: 'rgba(255, 255, 255, 0.08)',
   },
   tabBtnText: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 13,
     fontWeight: '600',
   },
   tabBtnTextActive: {
-    color: '#38BDF8',
+    color: '#FF5A1F',
     fontWeight: '700',
   },
   body: {
@@ -440,7 +440,7 @@ const styles = StyleSheet.create({
   },
   helpText: {
     fontSize: 13,
-    color: '#94A3B8',
+    color: '#A1A1AA',
     lineHeight: 18,
     marginBottom: 16,
   },
@@ -448,9 +448,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#162032',
+    backgroundColor: '#18181C',
     borderWidth: 1,
-    borderColor: '#222F43',
+    borderColor: 'rgba(255, 255, 255, 0.08)',
     borderRadius: 12,
     padding: 12,
     marginBottom: 8,
@@ -462,19 +462,19 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   dayName: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 15,
     fontWeight: '700',
   },
   exerciseBadge: {
     alignSelf: 'flex-start',
-    backgroundColor: '#1E293B',
+    backgroundColor: '#1E1E24',
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 4,
   },
   exerciseBadgeText: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 11,
     fontWeight: '500',
   },
@@ -485,11 +485,11 @@ const styles = StyleSheet.create({
   },
   renameInput: {
     flex: 1,
-    backgroundColor: '#0B0F17',
+    backgroundColor: '#09090B',
     borderWidth: 1,
-    borderColor: '#38BDF8',
+    borderColor: '#FF5A1F',
     borderRadius: 6,
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 14,
     paddingHorizontal: 8,
     paddingVertical: 4,
@@ -504,10 +504,10 @@ const styles = StyleSheet.create({
   },
   arrowGroup: {
     flexDirection: 'row',
-    backgroundColor: '#0B0F17',
+    backgroundColor: '#09090B',
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: '#222F43',
+    borderColor: 'rgba(255, 255, 255, 0.08)',
   },
   arrowBtn: {
     padding: 6,
@@ -519,16 +519,16 @@ const styles = StyleSheet.create({
     padding: 6,
   },
   addDayBox: {
-    backgroundColor: '#162032',
+    backgroundColor: '#18181C',
     borderWidth: 1,
-    borderColor: '#222F43',
+    borderColor: 'rgba(255, 255, 255, 0.08)',
     borderRadius: 12,
     padding: 14,
     marginTop: 12,
     marginBottom: 20,
   },
   addDayLabel: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 11,
     fontWeight: '700',
     letterSpacing: 0.8,
@@ -540,11 +540,11 @@ const styles = StyleSheet.create({
   },
   addDayInput: {
     flex: 1,
-    backgroundColor: '#0B0F17',
+    backgroundColor: '#09090B',
     borderWidth: 1,
-    borderColor: '#222F43',
+    borderColor: 'rgba(255, 255, 255, 0.08)',
     borderRadius: 8,
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontSize: 14,
@@ -552,7 +552,7 @@ const styles = StyleSheet.create({
   addDayBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#38BDF8',
+    backgroundColor: '#FF5A1F',
     paddingHorizontal: 16,
     borderRadius: 8,
     gap: 4,
@@ -561,7 +561,7 @@ const styles = StyleSheet.create({
     opacity: 0.5,
   },
   addDayBtnText: {
-    color: '#0B0F17',
+    color: '#09090B',
     fontWeight: '700',
     fontSize: 13,
   },
@@ -569,9 +569,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#162032',
+    backgroundColor: '#18181C',
     borderWidth: 1,
-    borderColor: '#222F43',
+    borderColor: 'rgba(255, 255, 255, 0.08)',
     borderRadius: 12,
     padding: 14,
     marginBottom: 16,
@@ -581,20 +581,20 @@ const styles = StyleSheet.create({
     paddingRight: 10,
   },
   toggleTitle: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 14,
     fontWeight: '700',
   },
   toggleSub: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 11,
     marginTop: 2,
     lineHeight: 15,
   },
   presetCard: {
-    backgroundColor: '#162032',
+    backgroundColor: '#18181C',
     borderWidth: 1,
-    borderColor: '#222F43',
+    borderColor: 'rgba(255, 255, 255, 0.08)',
     borderRadius: 12,
     padding: 14,
     marginBottom: 10,
@@ -611,23 +611,23 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   presetName: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 15,
     fontWeight: '700',
   },
   dayCountBadge: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#1E1E24',
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 4,
   },
   dayCountText: {
-    color: '#38BDF8',
+    color: '#FF5A1F',
     fontSize: 11,
     fontWeight: '700',
   },
   presetDesc: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 12,
     marginBottom: 8,
   },
@@ -637,15 +637,15 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   presetDayTag: {
-    backgroundColor: '#0B0F17',
+    backgroundColor: '#09090B',
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: '#222F43',
+    borderColor: 'rgba(255, 255, 255, 0.08)',
   },
   presetDayTagText: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 11,
     fontWeight: '500',
   },
@@ -656,20 +656,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 14,
     borderTopWidth: 1,
-    borderTopColor: '#1E293B',
-    backgroundColor: '#0F172A',
+    borderTopColor: '#1E1E24',
+    backgroundColor: '#121215',
   },
   doneBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#38BDF8',
+    backgroundColor: '#FF5A1F',
     paddingVertical: 10,
     paddingHorizontal: 20,
     borderRadius: 8,
     gap: 6,
   },
   doneBtnText: {
-    color: '#0B0F17',
+    color: '#09090B',
     fontSize: 14,
     fontWeight: '700',
   },

@@ -59,12 +59,12 @@ export default function EditExerciseModal({
           <View style={styles.header}>
             <View style={styles.headerTitleRow}>
               <View style={styles.iconBox}>
-                <Pencil size={18} color="#38BDF8" />
+                <Pencil size={18} color="#FF5A1F" />
               </View>
               <Text style={styles.title}>Edit Exercise</Text>
             </View>
             <TouchableOpacity onPress={onClose} style={styles.closeBtn} activeOpacity={0.7}>
-              <X size={20} color="#94A3B8" />
+              <X size={20} color="#A1A1AA" />
             </TouchableOpacity>
           </View>
 
@@ -78,7 +78,7 @@ export default function EditExerciseModal({
               style={styles.replaceBtn}
               activeOpacity={0.8}
             >
-              <Search size={16} color="#38BDF8" />
+              <Search size={16} color="#FF5A1F" />
               <View style={styles.replaceBtnContent}>
                 <Text style={styles.replaceBtnTitle}>Swap with Library Exercise</Text>
                 <Text style={styles.replaceBtnSub}>Search across 800+ built-in exercises</Text>
@@ -99,7 +99,7 @@ export default function EditExerciseModal({
                 value={name}
                 onChangeText={setName}
                 placeholder="e.g. Dumbbell Shoulder Press"
-                placeholderTextColor="#64748B"
+                placeholderTextColor="#71717A"
                 autoCapitalize="words"
               />
             </View>
@@ -135,8 +135,8 @@ export default function EditExerciseModal({
               <Switch
                 value={isCompound}
                 onValueChange={setIsCompound}
-                trackColor={{ false: '#1E293B', true: '#0284C7' }}
-                thumbColor={isCompound ? '#38BDF8' : '#64748B'}
+                trackColor={{ false: '#1E1E24', true: '#0284C7' }}
+                thumbColor={isCompound ? '#FF5A1F' : '#71717A'}
               />
             </View>
           </ScrollView>
@@ -152,7 +152,7 @@ export default function EditExerciseModal({
               disabled={!name.trim()}
               activeOpacity={0.85}
             >
-              <Check size={18} color="#0B0F17" strokeWidth={2.5} />
+              <Check size={18} color="#09090B" strokeWidth={2.5} />
               <Text style={styles.saveBtnText}>Save Changes</Text>
             </TouchableOpacity>
           </View>
@@ -174,10 +174,10 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 520,
     maxHeight: '90%',
-    backgroundColor: '#0F172A',
+    backgroundColor: '#121215',
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#1E293B',
+    borderColor: '#1E1E24',
     overflow: 'hidden',
     ...Platform.select({
       web: {
@@ -193,7 +193,7 @@ const styles = StyleSheet.create({
     paddingTop: 18,
     paddingBottom: 14,
     borderBottomWidth: 1,
-    borderBottomColor: '#1E293B',
+    borderBottomColor: '#1E1E24',
   },
   headerTitleRow: {
     flexDirection: 'row',
@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#F8FAFC',
+    color: '#FAFAFA',
   },
   closeBtn: {
     padding: 6,
@@ -225,9 +225,9 @@ const styles = StyleSheet.create({
   replaceBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#1E293B',
+    backgroundColor: '#1E1E24',
     borderWidth: 1,
-    borderColor: '#38BDF844',
+    borderColor: '#FF5A1F44',
     borderRadius: 12,
     padding: 14,
     gap: 12,
@@ -236,12 +236,12 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   replaceBtnTitle: {
-    color: '#38BDF8',
+    color: '#FF5A1F',
     fontSize: 14,
     fontWeight: '700',
   },
   replaceBtnSub: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 12,
     marginTop: 2,
   },
@@ -254,10 +254,10 @@ const styles = StyleSheet.create({
   dividerLine: {
     flex: 1,
     height: 1,
-    backgroundColor: '#1E293B',
+    backgroundColor: '#1E1E24',
   },
   dividerText: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 11,
     fontWeight: '700',
     letterSpacing: 1,
@@ -268,18 +268,18 @@ const styles = StyleSheet.create({
   fieldLabel: {
     fontSize: 11,
     fontWeight: '700',
-    color: '#94A3B8',
+    color: '#A1A1AA',
     letterSpacing: 1,
     marginBottom: 8,
   },
   textInput: {
-    backgroundColor: '#162032',
+    backgroundColor: '#18181C',
     borderWidth: 1,
-    borderColor: '#222F43',
+    borderColor: 'rgba(255, 255, 255, 0.08)',
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 12,
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 15,
     fontWeight: '500',
   },
@@ -292,18 +292,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 7,
     borderRadius: 8,
-    backgroundColor: '#162032',
+    backgroundColor: '#18181C',
     borderWidth: 1,
-    borderColor: '#222F43',
+    borderColor: 'rgba(255, 255, 255, 0.08)',
   },
   chipSelected: {
     backgroundColor: '#0284C7',
-    borderColor: '#38BDF8',
+    borderColor: '#FF5A1F',
   },
   chipText: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#94A3B8',
+    color: '#A1A1AA',
   },
   chipTextSelected: {
     color: '#FFFFFF',
@@ -312,7 +312,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#162032',
+    backgroundColor: '#18181C',
     borderRadius: 10,
     padding: 14,
     marginTop: 4,
@@ -325,11 +325,11 @@ const styles = StyleSheet.create({
   switchLabel: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#F8FAFC',
+    color: '#FAFAFA',
   },
   switchSub: {
     fontSize: 11,
-    color: '#64748B',
+    color: '#71717A',
     marginTop: 2,
   },
   footer: {
@@ -340,8 +340,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 14,
     borderTopWidth: 1,
-    borderTopColor: '#1E293B',
-    backgroundColor: '#0F172A',
+    borderTopColor: '#1E1E24',
+    backgroundColor: '#121215',
   },
   cancelBtn: {
     paddingVertical: 10,
@@ -349,14 +349,14 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   cancelBtnText: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 14,
     fontWeight: '600',
   },
   saveBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#38BDF8',
+    backgroundColor: '#FF5A1F',
     paddingVertical: 10,
     paddingHorizontal: 18,
     borderRadius: 8,
@@ -366,7 +366,7 @@ const styles = StyleSheet.create({
     opacity: 0.5,
   },
   saveBtnText: {
-    color: '#0B0F17',
+    color: '#09090B',
     fontSize: 14,
     fontWeight: '700',
   },

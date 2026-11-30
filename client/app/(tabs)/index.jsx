@@ -180,8 +180,8 @@ export default function HomeScreen() {
             style={[styles.modePill, styles.modeOffline]}
             activeOpacity={0.7}
           >
-            <Shield size={12} color="#94A3B8" />
-            <Text style={styles.modeOfflineText}>OFFLINE</Text>
+            <Shield size={12} color="#A1A1AA" />
+            <Text style={styles.modeOfflineText}>Offline</Text>
           </TouchableOpacity>
         );
       case APP_MODES.ONLINE:
@@ -191,8 +191,8 @@ export default function HomeScreen() {
             style={[styles.modePill, styles.modeOnline]}
             activeOpacity={0.7}
           >
-            <Cloud size={12} color="#38BDF8" />
-            <Text style={styles.modeOnlineText}>ONLINE</Text>
+            <Cloud size={12} color="#22C55E" />
+            <Text style={styles.modeOnlineText}>Online</Text>
           </TouchableOpacity>
         );
       case APP_MODES.SMART_AI:
@@ -203,8 +203,8 @@ export default function HomeScreen() {
             style={[styles.modePill, styles.modeAI]}
             activeOpacity={0.7}
           >
-            <Zap size={12} color="#F59E0B" />
-            <Text style={styles.modeAIText}>SMART AI</Text>
+            <Zap size={12} color="#FF5A1F" />
+            <Text style={styles.modeAIText}>Smart AI</Text>
           </TouchableOpacity>
         );
     }
@@ -217,7 +217,7 @@ export default function HomeScreen() {
         contentContainerStyle={styles.contentContainer}
         showsVerticalScrollIndicator={false}
         refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#38BDF8" />
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#FF4D1A" />
         }
       >
         {/* Top Header */}
@@ -236,14 +236,14 @@ export default function HomeScreen() {
 
         {/* Split Switcher Horizontal List */}
         <View style={styles.sectionHeaderRow}>
-          <Text style={styles.sectionTitle}>MY SPLITS & ROUTINES</Text>
+          <Text style={styles.sectionTitle}>Splits & Routines</Text>
           <TouchableOpacity
             onPress={() => setIsManageSplitsOpen(true)}
             style={styles.manageSplitsBtn}
             activeOpacity={0.7}
           >
-            <Sliders size={13} color="#38BDF8" />
-            <Text style={styles.manageSplitsText}>Choose / Edit Program</Text>
+            <Sliders size={13} color="#A1A1AA" />
+            <Text style={styles.manageSplitsText}>Programs</Text>
           </TouchableOpacity>
         </View>
 
@@ -278,7 +278,7 @@ export default function HomeScreen() {
         <View style={styles.splitLaunchCard}>
           <View style={styles.splitLaunchTop}>
             <View style={styles.splitIconCircle}>
-              <Dumbbell size={20} color="#38BDF8" />
+              <Dumbbell size={20} color="#FF4D1A" />
             </View>
             <View style={styles.splitLaunchInfo}>
               <Text style={styles.splitLaunchTitle}>{currentSplit.name}</Text>
@@ -318,10 +318,10 @@ export default function HomeScreen() {
               disabled={isStartingSplit}
             >
               {isStartingSplit ? (
-                <ActivityIndicator size="small" color="#0B0F17" />
+                <ActivityIndicator size="small" color="#09090B" />
               ) : (
                 <>
-                  <Zap size={16} color="#0B0F17" />
+                  <Zap size={16} color="#09090B" fill="#09090B" />
                   <Text style={styles.launchBtnText}>
                     {(currentSplit.exercises || []).length > 0
                       ? `Start ${currentSplit.name}`
@@ -336,7 +336,7 @@ export default function HomeScreen() {
               style={styles.customizeSplitBtn}
               activeOpacity={0.7}
             >
-              <Pencil size={14} color="#38BDF8" />
+              <Pencil size={14} color="#A0A0A0" />
               <Text style={styles.customizeSplitText}>Customize</Text>
             </TouchableOpacity>
           </View>
@@ -348,20 +348,20 @@ export default function HomeScreen() {
           style={styles.emptyStartLink}
           activeOpacity={0.7}
         >
-          <Plus size={16} color="#64748B" />
+          <Plus size={16} color="#5A5A5A" />
           <Text style={styles.emptyStartText}>Or start a blank session without template</Text>
         </TouchableOpacity>
 
         {/* 🤖 AI Strength Coach (Plateau Detection & Volume Balancer) */}
         <AICoachCard activeSplit={currentSplitKey} refreshTrigger={refreshTrigger} />
 
-        {/* 🏋️ Workout History Section (THE LOGGED WORKOUTS!) */}
+        {/* Workout History Section */}
         <View style={styles.sectionHeaderRow}>
           <View style={styles.titleWithIcon}>
-            <History size={16} color="#38BDF8" />
-            <Text style={styles.sectionTitle}>WORKOUT HISTORY</Text>
+            <History size={15} color="#FF5A1F" />
+            <Text style={styles.sectionTitle}>Recent Sessions</Text>
           </View>
-          <Text style={styles.prCountText}>{history.length} Sessions</Text>
+          <Text style={styles.prCountText}>{history.length} logged</Text>
         </View>
 
         {history.length > 0 ? (
@@ -375,7 +375,7 @@ export default function HomeScreen() {
           ))
         ) : (
           <View style={styles.emptyHistoryBox}>
-            <History size={32} color="#334155" />
+            <History size={32} color="#2E2E2E" />
             <Text style={styles.emptyHistoryTitle}>No past workouts logged yet</Text>
             <Text style={styles.emptyHistorySubtitle}>
               Completed workout sessions will show up right here with your full sets, weights, and reps.
@@ -383,13 +383,13 @@ export default function HomeScreen() {
           </View>
         )}
 
-        {/* 🏆 PR Showcase */}
+        {/* PR Showcase */}
         <View style={styles.prHeaderRow}>
           <View style={styles.titleWithIcon}>
-            <Trophy size={16} color="#F59E0B" />
-            <Text style={styles.sectionTitle}>PERSONAL RECORDS</Text>
+            <Trophy size={15} color="#F59E0B" />
+            <Text style={styles.sectionTitle}>Personal Records</Text>
           </View>
-          <Text style={styles.prCountText}>{prs.length} Records</Text>
+          <Text style={styles.prCountText}>{prs.length} total</Text>
         </View>
 
         {prs.length > 0 ? (
@@ -410,7 +410,7 @@ export default function HomeScreen() {
                 <View key={pr.exerciseId || index} style={styles.prCard}>
                   <View style={styles.prCardHeader}>
                     <View style={styles.trophyPill}>
-                      <Trophy size={12} color="#10B981" />
+                      <Trophy size={12} color="#1DB954" />
                       <Text style={styles.trophyPillText}>PR</Text>
                     </View>
                     <Text style={styles.prDateText}>{formattedDate}</Text>
@@ -430,7 +430,7 @@ export default function HomeScreen() {
           </ScrollView>
         ) : (
           <View style={styles.emptyPrBox}>
-            <Trophy size={28} color="#334155" />
+            <Trophy size={28} color="#2E2E2E" />
             <Text style={styles.emptyPrTitle}>No records logged yet</Text>
             <Text style={styles.emptyPrSubtitle}>
               Complete sets in the workout tab to automatically establish your personal records.
@@ -442,7 +442,7 @@ export default function HomeScreen() {
         <View style={styles.toggleCard}>
           <View style={styles.toggleLeft}>
             <View style={styles.timerIconBox}>
-              <Clock size={20} color="#38BDF8" />
+              <Clock size={20} color="#FF4D1A" />
             </View>
             <View>
               <Text style={styles.toggleTitle}>Auto Rest Timer</Text>
@@ -454,8 +454,8 @@ export default function HomeScreen() {
           <Switch
             value={isRestTimerEnabled}
             onValueChange={toggleRestTimer}
-            trackColor={{ false: '#222F43', true: '#38BDF8' }}
-            thumbColor={isRestTimerEnabled ? '#0B0F17' : '#64748B'}
+            trackColor={{ false: '#282828', true: '#FF4D1A' }}
+            thumbColor={isRestTimerEnabled ? '#FFFFFF' : '#5A5A5A'}
           />
         </View>
       </ScrollView>
@@ -481,44 +481,41 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#0B0F17',
+    backgroundColor: '#09090B',
   },
   scrollView: {
     flex: 1,
   },
   contentContainer: {
-    paddingHorizontal: 16,
-    paddingTop: Platform.OS === 'android' ? 32 : 16,
+    paddingHorizontal: 18,
+    paddingTop: Platform.OS === 'android' ? 36 : 18,
     paddingBottom: 110,
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 22,
   },
   brandTitle: {
-    fontSize: 28,
-    fontWeight: '900',
-    color: '#F8FAFC',
-    letterSpacing: -0.8,
+    fontSize: 30,
+    fontWeight: '800',
+    color: '#FAFAFA',
+    letterSpacing: -1.1,
   },
   activeSplitBadge: {
-    backgroundColor: 'rgba(56, 189, 248, 0.1)',
+    backgroundColor: 'rgba(255, 90, 31, 0.1)',
     paddingHorizontal: 8,
-    paddingVertical: 2,
+    paddingVertical: 3,
     borderRadius: 6,
     alignSelf: 'flex-start',
     marginTop: 4,
-    borderWidth: 1,
-    borderColor: 'rgba(56, 189, 248, 0.25)',
   },
   activeSplitText: {
-    color: '#38BDF8',
+    color: '#FF5A1F',
     fontSize: 11,
     fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    letterSpacing: 0.2,
   },
   headerRight: {
     flexDirection: 'row',
@@ -527,120 +524,117 @@ const styles = StyleSheet.create({
   modePill: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 10,
+    paddingHorizontal: 11,
     paddingVertical: 6,
     borderRadius: 20,
     borderWidth: 1,
-    gap: 6,
+    gap: 5,
   },
   modeOffline: {
-    backgroundColor: '#1E293B',
-    borderColor: '#334155',
+    backgroundColor: '#18181C',
+    borderColor: 'rgba(255, 255, 255, 0.08)',
   },
   modeOfflineText: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 0.5,
+    fontWeight: '600',
   },
   modeOnline: {
-    backgroundColor: 'rgba(56, 189, 248, 0.12)',
-    borderColor: 'rgba(56, 189, 248, 0.3)',
+    backgroundColor: 'rgba(34, 197, 94, 0.1)',
+    borderColor: 'rgba(34, 197, 94, 0.25)',
   },
   modeOnlineText: {
-    color: '#38BDF8',
+    color: '#22C55E',
     fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 0.5,
+    fontWeight: '600',
   },
   modeAI: {
-    backgroundColor: 'rgba(245, 158, 11, 0.15)',
-    borderColor: 'rgba(245, 158, 11, 0.4)',
+    backgroundColor: 'rgba(255, 90, 31, 0.1)',
+    borderColor: 'rgba(255, 90, 31, 0.28)',
   },
   modeAIText: {
-    color: '#F59E0B',
+    color: '#FF5A1F',
     fontSize: 11,
-    fontWeight: '800',
-    letterSpacing: 0.5,
+    fontWeight: '700',
   },
   sectionHeaderRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 20,
+    marginTop: 24,
     marginBottom: 10,
   },
   manageSplitsBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#162032',
+    backgroundColor: '#18181C',
     borderWidth: 1,
-    borderColor: '#222F43',
+    borderColor: 'rgba(255, 255, 255, 0.08)',
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 8,
     gap: 5,
   },
   manageSplitsText: {
-    color: '#38BDF8',
+    color: '#D4D4D8',
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   titleWithIcon: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: 7,
   },
   sectionTitle: {
-    color: '#64748B',
-    fontSize: 11,
-    fontWeight: '800',
-    letterSpacing: 1,
+    color: '#D4D4D8',
+    fontSize: 14,
+    fontWeight: '700',
+    letterSpacing: -0.2,
   },
   splitList: {
     gap: 8,
     paddingVertical: 4,
   },
   splitChip: {
-    backgroundColor: '#151D2A',
+    backgroundColor: '#121215',
     borderWidth: 1,
-    borderColor: '#222F43',
-    paddingHorizontal: 16,
+    borderColor: 'rgba(255, 255, 255, 0.07)',
+    paddingHorizontal: 15,
     paddingVertical: 8,
     borderRadius: 20,
   },
   splitChipActive: {
-    backgroundColor: '#38BDF8',
-    borderColor: '#38BDF8',
+    backgroundColor: '#FF5A1F',
+    borderColor: '#FF5A1F',
   },
   splitChipText: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 13,
     fontWeight: '600',
   },
   splitChipTextActive: {
-    color: '#0B0F17',
-    fontWeight: '800',
+    color: '#FAFAFA',
+    fontWeight: '700',
   },
   splitLaunchCard: {
-    backgroundColor: '#0F172A',
+    backgroundColor: '#121215',
     borderWidth: 1,
-    borderColor: '#222F43',
-    borderRadius: 16,
-    padding: 16,
+    borderColor: 'rgba(255, 255, 255, 0.07)',
+    borderRadius: 18,
+    padding: 18,
     marginTop: 12,
   },
   splitLaunchTop: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    marginBottom: 12,
+    marginBottom: 14,
   },
   splitIconCircle: {
     width: 42,
     height: 42,
     borderRadius: 12,
-    backgroundColor: 'rgba(56, 189, 248, 0.12)',
+    backgroundColor: 'rgba(255, 90, 31, 0.12)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -648,12 +642,13 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   splitLaunchTitle: {
-    color: '#F8FAFC',
-    fontSize: 17,
-    fontWeight: '800',
+    color: '#FAFAFA',
+    fontSize: 18,
+    fontWeight: '700',
+    letterSpacing: -0.3,
   },
   splitLaunchDesc: {
-    color: '#94A3B8',
+    color: '#71717A',
     fontSize: 12,
     marginTop: 2,
   },
@@ -661,49 +656,45 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 6,
-    marginBottom: 14,
+    marginBottom: 16,
   },
   exerciseChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#162032',
-    borderWidth: 1,
-    borderColor: '#222F43',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 6,
+    backgroundColor: '#18181C',
+    paddingHorizontal: 9,
+    paddingVertical: 5,
+    borderRadius: 7,
     gap: 6,
     maxWidth: '48%',
   },
   exerciseChipText: {
-    color: '#F8FAFC',
+    color: '#E4E4E7',
     fontSize: 11,
     fontWeight: '500',
     flexShrink: 1,
   },
   exerciseChipSets: {
-    color: '#38BDF8',
+    color: '#FF5A1F',
     fontSize: 10,
     fontWeight: '700',
   },
   emptySplitBox: {
-    backgroundColor: '#162032',
-    borderWidth: 1,
-    borderColor: '#222F43',
-    borderRadius: 10,
+    backgroundColor: '#18181C',
+    borderRadius: 12,
     padding: 14,
-    marginBottom: 14,
+    marginBottom: 16,
   },
   emptySplitTitle: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '600',
     marginBottom: 4,
   },
   emptySplitSubtitle: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 12,
-    lineHeight: 16,
+    lineHeight: 17,
   },
   splitActionRow: {
     flexDirection: 'row',
@@ -714,33 +705,34 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#38BDF8',
-    paddingVertical: 12,
+    backgroundColor: '#FAFAFA',
+    paddingVertical: 13,
     paddingHorizontal: 16,
-    borderRadius: 10,
-    gap: 6,
+    borderRadius: 12,
+    gap: 7,
   },
   launchBtnText: {
-    color: '#0B0F17',
+    color: '#09090B',
     fontSize: 14,
-    fontWeight: '800',
+    fontWeight: '700',
+    letterSpacing: -0.2,
   },
   customizeSplitBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#162032',
+    backgroundColor: '#18181C',
     borderWidth: 1,
-    borderColor: '#222F43',
-    paddingVertical: 12,
+    borderColor: 'rgba(255, 255, 255, 0.08)',
+    paddingVertical: 13,
     paddingHorizontal: 14,
-    borderRadius: 10,
+    borderRadius: 12,
     gap: 6,
   },
   customizeSplitText: {
-    color: '#38BDF8',
+    color: '#D4D4D8',
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   emptyStartLink: {
     flexDirection: 'row',
@@ -751,56 +743,56 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   emptyStartText: {
-    color: '#64748B',
+    color: '#5A5A5A',
     fontSize: 12,
     fontWeight: '500',
   },
   emptyHistoryBox: {
-    backgroundColor: '#151D2A',
+    backgroundColor: '#121215',
     borderWidth: 1,
-    borderColor: '#222F43',
-    borderRadius: 14,
-    padding: 24,
+    borderColor: 'rgba(255, 255, 255, 0.07)',
+    borderRadius: 16,
+    padding: 28,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 10,
   },
   emptyHistoryTitle: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 14,
-    fontWeight: '700',
-    marginTop: 8,
+    fontWeight: '600',
+    marginTop: 10,
   },
   emptyHistorySubtitle: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 12,
     textAlign: 'center',
     marginTop: 4,
-    lineHeight: 16,
+    lineHeight: 17,
   },
   prHeaderRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 22,
+    marginTop: 24,
     marginBottom: 10,
   },
   prCountText: {
-    color: '#64748B',
-    fontSize: 11,
-    fontWeight: '600',
+    color: '#71717A',
+    fontSize: 12,
+    fontWeight: '500',
   },
   prCardsContainer: {
     gap: 12,
     paddingVertical: 4,
   },
   prCard: {
-    backgroundColor: '#151D2A',
+    backgroundColor: '#121215',
     borderWidth: 1,
-    borderColor: '#222F43',
-    borderRadius: 14,
+    borderColor: 'rgba(255, 255, 255, 0.07)',
+    borderRadius: 16,
     padding: 14,
-    width: 170,
+    width: 168,
   },
   prCardHeader: {
     flexDirection: 'row',
@@ -811,26 +803,26 @@ const styles = StyleSheet.create({
   trophyPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(16, 185, 129, 0.12)',
+    backgroundColor: 'rgba(34, 197, 94, 0.1)',
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 4,
     gap: 4,
   },
   trophyPillText: {
-    color: '#10B981',
+    color: '#22C55E',
     fontSize: 10,
-    fontWeight: '800',
+    fontWeight: '700',
   },
   prDateText: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 10,
-    fontWeight: '600',
+    fontWeight: '500',
   },
   prExerciseName: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '600',
     marginBottom: 8,
     minHeight: 36,
   },
@@ -840,50 +832,50 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   prWeightText: {
-    color: '#10B981',
-    fontSize: 18,
-    fontWeight: '900',
+    color: '#22C55E',
+    fontSize: 20,
+    fontWeight: '800',
     fontVariant: ['tabular-nums'],
     fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
   },
   prRepsText: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 12,
-    fontWeight: '600',
+    fontWeight: '500',
     fontVariant: ['tabular-nums'],
   },
   emptyPrBox: {
-    backgroundColor: '#151D2A',
+    backgroundColor: '#121215',
     borderWidth: 1,
-    borderColor: '#222F43',
-    borderRadius: 14,
-    padding: 24,
+    borderColor: 'rgba(255, 255, 255, 0.07)',
+    borderRadius: 16,
+    padding: 28,
     alignItems: 'center',
     justifyContent: 'center',
   },
   emptyPrTitle: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 14,
-    fontWeight: '700',
-    marginTop: 8,
+    fontWeight: '600',
+    marginTop: 10,
   },
   emptyPrSubtitle: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 12,
     textAlign: 'center',
     marginTop: 4,
-    lineHeight: 16,
+    lineHeight: 17,
   },
   toggleCard: {
-    backgroundColor: '#151D2A',
+    backgroundColor: '#121215',
     borderWidth: 1,
-    borderColor: '#222F43',
-    borderRadius: 14,
+    borderColor: 'rgba(255, 255, 255, 0.07)',
+    borderRadius: 16,
     padding: 14,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 20,
+    marginTop: 24,
   },
   toggleLeft: {
     flexDirection: 'row',
@@ -892,20 +884,20 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   timerIconBox: {
-    width: 36,
-    height: 36,
-    borderRadius: 10,
-    backgroundColor: 'rgba(56, 189, 248, 0.12)',
+    width: 38,
+    height: 38,
+    borderRadius: 11,
+    backgroundColor: 'rgba(255, 90, 31, 0.1)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   toggleTitle: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   toggleSubtitle: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 11,
     marginTop: 2,
   },

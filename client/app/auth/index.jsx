@@ -81,7 +81,7 @@ export default function AuthScreen() {
 
     try {
       await login(email, password);
-      Alert.alert('Welcome Back! 💪', 'Logged in successfully.');
+      Alert.alert('Welcome Back', 'Logged in successfully.');
       router.replace('/(tabs)');
     } catch (err) {
       // Error handled by store
@@ -140,7 +140,7 @@ export default function AuthScreen() {
         password,
         otp: otpCode,
       });
-      Alert.alert('Account Verified! 🎉', 'Your account has been created and verified.');
+      Alert.alert('Account Verified', 'Your account has been created and verified.');
       router.replace('/(tabs)');
     } catch (err) {
       // Error handled by store
@@ -174,7 +174,7 @@ export default function AuthScreen() {
           style={styles.backBtn}
           activeOpacity={0.7}
         >
-          <ArrowLeft size={18} color="#94A3B8" />
+          <ArrowLeft size={18} color="#A1A1AA" />
           <Text style={styles.backBtnText}>
             {router.canGoBack() ? 'Back' : 'Continue as Guest'}
           </Text>
@@ -183,7 +183,7 @@ export default function AuthScreen() {
         {/* Brand Header */}
         <View style={styles.brandHeader}>
           <View style={styles.logoCircle}>
-            <Dumbbell size={28} color="#38BDF8" />
+            <Dumbbell size={26} color="#FF5A1F" />
           </View>
           <Text style={styles.brandTitle}>TrackIt</Text>
           <Text style={styles.brandSubtitle}>
@@ -486,14 +486,14 @@ export default function AuthScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#0B0F17',
+    backgroundColor: '#09090B',
   },
   scrollView: {
     flex: 1,
   },
   contentContainer: {
     paddingHorizontal: 18,
-    paddingTop: Platform.OS === 'android' ? 32 : 16,
+    paddingTop: Platform.OS === 'android' ? 36 : 18,
     paddingBottom: 40,
     maxWidth: 500,
     width: '100%',
@@ -509,7 +509,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
   },
   backBtnText: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 14,
     fontWeight: '600',
   },
@@ -520,23 +520,21 @@ const styles = StyleSheet.create({
   logoCircle: {
     width: 56,
     height: 56,
-    borderRadius: 28,
-    backgroundColor: '#151D2A',
-    borderWidth: 1,
-    borderColor: '#222F43',
+    borderRadius: 18,
+    backgroundColor: 'rgba(255, 90, 31, 0.12)',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 12,
   },
   brandTitle: {
     fontSize: 28,
-    fontWeight: '900',
-    color: '#F8FAFC',
-    letterSpacing: -0.5,
+    fontWeight: '800',
+    color: '#FAFAFA',
+    letterSpacing: -0.8,
   },
   brandSubtitle: {
     fontSize: 13,
-    color: '#64748B',
+    color: '#71717A',
     textAlign: 'center',
     marginTop: 6,
     paddingHorizontal: 16,
@@ -545,10 +543,10 @@ const styles = StyleSheet.create({
   errorBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(239, 68, 68, 0.12)',
+    backgroundColor: 'rgba(239, 68, 68, 0.1)',
     borderWidth: 1,
-    borderColor: 'rgba(239, 68, 68, 0.3)',
-    borderRadius: 10,
+    borderColor: 'rgba(239, 68, 68, 0.28)',
+    borderRadius: 12,
     paddingVertical: 10,
     paddingHorizontal: 12,
     gap: 8,
@@ -562,10 +560,10 @@ const styles = StyleSheet.create({
   },
   tabContainer: {
     flexDirection: 'row',
-    backgroundColor: '#151D2A',
-    borderRadius: 12,
+    backgroundColor: '#121215',
+    borderRadius: 13,
     borderWidth: 1,
-    borderColor: '#222F43',
+    borderColor: 'rgba(255, 255, 255, 0.07)',
     padding: 4,
     marginBottom: 16,
   },
@@ -573,45 +571,43 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 10,
     alignItems: 'center',
-    borderRadius: 8,
+    borderRadius: 9,
   },
   tabButtonActive: {
-    backgroundColor: '#0B0F17',
-    borderWidth: 1,
-    borderColor: '#222F43',
+    backgroundColor: '#1E1E24',
   },
   tabText: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   tabTextActive: {
-    color: '#38BDF8',
+    color: '#FAFAFA',
+    fontWeight: '700',
   },
   formCard: {
-    backgroundColor: '#151D2A',
+    backgroundColor: '#121215',
     borderWidth: 1,
-    borderColor: '#222F43',
-    borderRadius: 16,
+    borderColor: 'rgba(255, 255, 255, 0.07)',
+    borderRadius: 18,
     padding: 18,
   },
   inputGroup: {
     marginBottom: 16,
   },
   label: {
-    color: '#64748B',
-    fontSize: 10,
-    fontWeight: '800',
-    letterSpacing: 0.8,
+    color: '#A1A1AA',
+    fontSize: 11,
+    fontWeight: '600',
     marginBottom: 6,
   },
   inputWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#0B0F17',
+    backgroundColor: '#18181C',
     borderWidth: 1,
-    borderColor: '#222F43',
-    borderRadius: 10,
+    borderColor: 'rgba(255, 255, 255, 0.07)',
+    borderRadius: 11,
     paddingHorizontal: 12,
     paddingVertical: Platform.OS === 'ios' ? 12 : 8,
   },
@@ -620,34 +616,24 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 14,
   },
   primaryBtn: {
-    backgroundColor: '#38BDF8',
+    backgroundColor: '#FAFAFA',
     borderRadius: 12,
     paddingVertical: 14,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 6,
-    shadowColor: '#38BDF8',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.25,
-    shadowRadius: 8,
-    elevation: 3,
   },
   verifyBtn: {
-    backgroundColor: '#10B981',
+    backgroundColor: '#22C55E',
     borderRadius: 12,
     paddingVertical: 14,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 14,
-    shadowColor: '#10B981',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.25,
-    shadowRadius: 8,
-    elevation: 3,
   },
   btnDisabled: {
     opacity: 0.5,
@@ -658,14 +644,14 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   primaryBtnText: {
-    color: '#0B0F17',
+    color: '#09090B',
     fontSize: 15,
-    fontWeight: '800',
+    fontWeight: '700',
   },
   verifyBtnText: {
-    color: '#0B0F17',
+    color: '#09090B',
     fontSize: 15,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   dividerRow: {
     flexDirection: 'row',
@@ -676,23 +662,23 @@ const styles = StyleSheet.create({
   dividerLine: {
     flex: 1,
     height: 1,
-    backgroundColor: '#222F43',
+    backgroundColor: 'rgba(255, 255, 255, 0.07)',
   },
   dividerText: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   guestBtn: {
     paddingVertical: 12,
     alignItems: 'center',
-    borderRadius: 10,
+    borderRadius: 11,
     borderWidth: 1,
-    borderColor: '#222F43',
-    backgroundColor: '#0B0F17',
+    borderColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: '#18181C',
   },
   guestBtnText: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 13,
     fontWeight: '600',
   },
@@ -703,26 +689,24 @@ const styles = StyleSheet.create({
   shieldGlow: {
     width: 60,
     height: 60,
-    borderRadius: 30,
-    backgroundColor: 'rgba(16, 185, 129, 0.12)',
-    borderWidth: 1,
-    borderColor: 'rgba(16, 185, 129, 0.3)',
+    borderRadius: 18,
+    backgroundColor: 'rgba(34, 197, 94, 0.12)',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 10,
   },
   otpTitle: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 18,
-    fontWeight: '800',
+    fontWeight: '700',
   },
   otpSubtitle: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 12,
     marginTop: 4,
   },
   otpTargetEmail: {
-    color: '#38BDF8',
+    color: '#FF5A1F',
     fontSize: 13,
     fontWeight: '700',
     marginTop: 2,
@@ -731,8 +715,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: 'rgba(245, 158, 11, 0.12)',
-    borderWidth: 1,
-    borderColor: 'rgba(245, 158, 11, 0.3)',
     borderRadius: 8,
     paddingVertical: 6,
     paddingHorizontal: 10,
@@ -746,7 +728,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   devOtpDigits: {
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: 2,
   },
   otpInputContainer: {
@@ -768,22 +750,22 @@ const styles = StyleSheet.create({
   digitBox: {
     flex: 1,
     height: 52,
-    backgroundColor: '#0B0F17',
+    backgroundColor: '#18181C',
     borderWidth: 1,
-    borderColor: '#222F43',
-    borderRadius: 10,
+    borderColor: 'rgba(255, 255, 255, 0.08)',
+    borderRadius: 11,
     alignItems: 'center',
     justifyContent: 'center',
   },
   digitBoxActive: {
-    borderColor: '#10B981',
+    borderColor: '#22C55E',
   },
   digitBoxFilled: {
-    borderColor: '#38BDF8',
-    backgroundColor: '#111E2E',
+    borderColor: '#FF5A1F',
+    backgroundColor: '#1F1815',
   },
   digitText: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 22,
     fontWeight: '800',
     fontVariant: ['tabular-nums'],
@@ -796,7 +778,7 @@ const styles = StyleSheet.create({
     marginTop: 16,
     paddingTop: 12,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(34, 47, 67, 0.5)',
+    borderTopColor: 'rgba(255, 255, 255, 0.06)',
   },
   resendBtn: {
     flexDirection: 'row',
@@ -804,18 +786,18 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   resendText: {
-    color: '#38BDF8',
+    color: '#FF5A1F',
     fontSize: 12,
     fontWeight: '700',
   },
   resendTextDisabled: {
-    color: '#64748B',
+    color: '#71717A',
   },
   editDetailsBtn: {
     padding: 4,
   },
   editDetailsText: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 12,
     fontWeight: '600',
   },

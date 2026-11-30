@@ -28,9 +28,9 @@ export default function RestTimerBanner() {
         <View style={styles.timeGroup}>
           <View style={[styles.iconBadge, isFinished && styles.iconBadgeFinished]}>
             {isFinished ? (
-              <Bell size={16} color="#10B981" />
+              <Bell size={16} color="#22C55E" />
             ) : (
-              <Timer size={16} color="#38BDF8" />
+              <Timer size={16} color="#FF5A1F" />
             )}
           </View>
           <View>
@@ -81,7 +81,7 @@ export default function RestTimerBanner() {
             style={[styles.pillButton, styles.dismissButton]}
             activeOpacity={0.7}
           >
-            <X size={14} color="#F8FAFC" />
+            <X size={14} color="#09090B" />
             <Text style={styles.dismissText}>Dismiss</Text>
           </TouchableOpacity>
         )}
@@ -93,7 +93,7 @@ export default function RestTimerBanner() {
 const styles = StyleSheet.create({
   floatingContainer: {
     position: 'absolute',
-    bottom: Platform.OS === 'web' ? 24 : 76,
+    bottom: Platform.OS === 'web' ? 24 : 78,
     left: 16,
     right: 16,
     maxWidth: 648,
@@ -101,24 +101,24 @@ const styles = StyleSheet.create({
     zIndex: 999,
   },
   banner: {
-    backgroundColor: '#151D2A',
+    backgroundColor: '#141418',
     borderWidth: 1,
-    borderColor: '#222F43',
-    borderRadius: 14,
-    paddingVertical: 10,
+    borderColor: 'rgba(255, 255, 255, 0.12)',
+    borderRadius: 16,
+    paddingVertical: 11,
     paddingHorizontal: 14,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.45,
-    shadowRadius: 10,
-    elevation: 8,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.55,
+    shadowRadius: 16,
+    elevation: 10,
   },
   bannerFinished: {
-    borderColor: '#10B981',
-    backgroundColor: '#0F231D',
+    borderColor: 'rgba(34, 197, 94, 0.5)',
+    backgroundColor: '#0E1F14',
   },
   timeGroup: {
     flexDirection: 'row',
@@ -126,34 +126,31 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   iconBadge: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: 'rgba(56, 189, 248, 0.12)',
+    width: 34,
+    height: 34,
+    borderRadius: 10,
+    backgroundColor: 'rgba(255, 90, 31, 0.12)',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: 'rgba(56, 189, 248, 0.25)',
   },
   iconBadgeFinished: {
-    backgroundColor: 'rgba(16, 185, 129, 0.2)',
-    borderColor: 'rgba(16, 185, 129, 0.5)',
+    backgroundColor: 'rgba(34, 197, 94, 0.18)',
   },
   statusLabel: {
     fontSize: 10,
-    fontWeight: '700',
-    color: '#64748B',
-    letterSpacing: 0.8,
+    fontWeight: '600',
+    color: '#71717A',
+    letterSpacing: 0.5,
   },
   timerDigits: {
     fontSize: 18,
     fontWeight: '800',
-    color: '#38BDF8',
+    color: '#FAFAFA',
     fontVariant: ['tabular-nums'],
     fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
   },
   timerDigitsFinished: {
-    color: '#10B981',
+    color: '#22C55E',
   },
   controlsGroup: {
     flexDirection: 'row',
@@ -161,28 +158,28 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   pillButton: {
-    backgroundColor: '#0B0F17',
+    backgroundColor: '#1E1E24',
     borderWidth: 1,
-    borderColor: '#222F43',
-    paddingVertical: 6,
+    borderColor: 'rgba(255, 255, 255, 0.08)',
+    paddingVertical: 7,
     paddingHorizontal: 10,
-    borderRadius: 8,
+    borderRadius: 9,
     alignItems: 'center',
     justifyContent: 'center',
   },
   pillText: {
-    color: '#94A3B8',
+    color: '#D4D4D8',
     fontSize: 12,
     fontWeight: '700',
     fontVariant: ['tabular-nums'],
     fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
   },
   skipButton: {
-    backgroundColor: 'rgba(100, 116, 139, 0.15)',
-    borderColor: '#334155',
+    backgroundColor: 'rgba(255, 90, 31, 0.12)',
+    borderColor: 'rgba(255, 90, 31, 0.25)',
   },
   skipText: {
-    color: '#CBD5E1',
+    color: '#FF5A1F',
     fontSize: 12,
     fontWeight: '700',
   },
@@ -190,13 +187,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#10B981',
-    borderColor: '#10B981',
+    backgroundColor: '#22C55E',
+    borderColor: '#22C55E',
     paddingHorizontal: 12,
   },
   dismissText: {
-    color: '#0B0F17',
+    color: '#09090B',
     fontSize: 12,
-    fontWeight: '800',
+    fontWeight: '700',
   },
 });

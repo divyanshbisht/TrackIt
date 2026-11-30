@@ -58,12 +58,12 @@ export default function RootLayout() {
 
   return (
     <View style={styles.outerContainer}>
-      <ExpoStatusBar style="light" backgroundColor="#0B0F17" />
+      <ExpoStatusBar style="light" backgroundColor="#09090B" />
       <View style={styles.responsiveContainer}>
         <Stack
           screenOptions={{
             headerShown: false,
-            contentStyle: { backgroundColor: '#0B0F17' },
+            contentStyle: { backgroundColor: '#09090B' },
             animation: 'fade',
           }}
         >
@@ -84,22 +84,21 @@ const styles = StyleSheet.create({
     flex: 1,
     width: '100%',
     height: '100%',
-    backgroundColor: '#05080E',
+    backgroundColor: '#040405',
     alignItems: 'center',
   },
   responsiveContainer: {
     flex: 1,
     width: '100%',
     maxWidth: 680,
-    backgroundColor: '#0B0F17',
+    backgroundColor: '#09090B',
     position: 'relative',
     height: '100%',
     ...Platform.select({
       web: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 0 },
-        shadowOpacity: 0.5,
-        shadowRadius: 20,
+        borderLeftWidth: 1,
+        borderRightWidth: 1,
+        borderColor: 'rgba(255,255,255,0.05)',
       },
     }),
   },

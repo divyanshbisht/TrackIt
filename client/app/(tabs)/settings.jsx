@@ -63,7 +63,7 @@ export default function SettingsScreen() {
       setShowDevSettings(willShow);
       setDevTapCount(0);
       Alert.alert(
-        willShow ? '🛠️ Developer Mode Enabled' : '🔒 Developer Mode Hidden',
+        willShow ? 'Developer Mode Enabled' : 'Developer Mode Hidden',
         willShow
           ? 'Backend API and server diagnostic controls are now visible.'
           : 'Developer controls have been concealed.'
@@ -113,7 +113,7 @@ export default function SettingsScreen() {
 
       const res = await syncLocalWorkoutsToCloud(items);
       Alert.alert(
-        'Sync Complete! 🚀',
+        'Sync Complete',
         `Successfully synced ${res.syncedCount || items.length} workout(s) to MongoDB Atlas.`
       );
     } catch (err) {
@@ -163,7 +163,7 @@ export default function SettingsScreen() {
 
         {/* ACCOUNT PROFILE */}
         <View style={styles.section}>
-          <Text style={styles.sectionLabel}>ACCOUNT & PROFILE</Text>
+          <Text style={styles.sectionLabel}>Account</Text>
           {isAuthenticated && user ? (
             <View style={styles.profileCard}>
               <View style={styles.profileLeft}>
@@ -176,8 +176,8 @@ export default function SettingsScreen() {
                   <Text style={styles.profileName}>{user.name}</Text>
                   <Text style={styles.profileEmail}>{user.email}</Text>
                   <View style={styles.verifiedBadge}>
-                    <CheckCircle2 size={11} color="#10B981" />
-                    <Text style={styles.verifiedText}>Verified Account</Text>
+                    <CheckCircle2 size={11} color="#22C55E" />
+                    <Text style={styles.verifiedText}>Verified</Text>
                   </View>
                 </View>
               </View>
@@ -195,12 +195,12 @@ export default function SettingsScreen() {
             <View style={styles.guestCard}>
               <View style={styles.guestLeft}>
                 <View style={styles.guestAvatar}>
-                  <User size={20} color="#64748B" />
+                  <User size={20} color="#71717A" />
                 </View>
                 <View style={styles.guestInfo}>
                   <Text style={styles.guestTitle}>Guest Athlete</Text>
                   <Text style={styles.guestSubtitle}>
-                    Sign in with OTP to save & sync across devices
+                    Sign in to save & sync across devices
                   </Text>
                 </View>
               </View>
@@ -210,8 +210,8 @@ export default function SettingsScreen() {
                 style={styles.signInBtn}
                 activeOpacity={0.8}
               >
-                <LogIn size={15} color="#0B0F17" />
-                <Text style={styles.signInBtnText}>Sign In / Register</Text>
+                <LogIn size={15} color="#09090B" />
+                <Text style={styles.signInBtnText}>Sign In</Text>
               </TouchableOpacity>
             </View>
           )}
@@ -219,7 +219,7 @@ export default function SettingsScreen() {
 
         {/* SECTION 1: OPERATIONAL TIERS */}
         <View style={styles.section}>
-          <Text style={styles.sectionLabel}>OPERATIONAL TIER</Text>
+          <Text style={styles.sectionLabel}>Operational Mode</Text>
 
           {/* Offline Mode */}
           <TouchableOpacity
@@ -231,11 +231,11 @@ export default function SettingsScreen() {
             activeOpacity={0.8}
           >
             <View style={styles.modeCardTop}>
-              <View style={[styles.iconBox, { backgroundColor: '#1E293B' }]}>
-                <Shield size={20} color="#94A3B8" />
+              <View style={[styles.iconBox, { backgroundColor: '#18181C' }]}>
+                <Shield size={18} color="#A1A1AA" />
               </View>
               <View style={styles.modeInfo}>
-                <Text style={styles.modeTitle}>📴 Offline Mode</Text>
+                <Text style={styles.modeTitle}>Offline Mode</Text>
                 <Text style={styles.modeBadgeText}>Local Only • Complete Privacy</Text>
               </View>
               <View
@@ -260,11 +260,11 @@ export default function SettingsScreen() {
             activeOpacity={0.8}
           >
             <View style={styles.modeCardTop}>
-              <View style={[styles.iconBox, { backgroundColor: 'rgba(56, 189, 248, 0.15)' }]}>
-                <Cloud size={20} color="#38BDF8" />
+              <View style={[styles.iconBox, { backgroundColor: 'rgba(34, 197, 94, 0.12)' }]}>
+                <Cloud size={18} color="#22C55E" />
               </View>
               <View style={styles.modeInfo}>
-                <Text style={styles.modeTitle}>🌐 Online Mode</Text>
+                <Text style={styles.modeTitle}>Online Mode</Text>
                 <Text style={styles.modeBadgeText}>Cloud Sync • Manual Logging</Text>
               </View>
               <View
@@ -275,7 +275,7 @@ export default function SettingsScreen() {
               />
             </View>
             <Text style={styles.modeDescription}>
-              Writes to local storage first, then synchronizes workouts and PRs to MongoDB Atlas via Express. AI features remain completely disabled.
+              Writes to local storage first, then synchronizes workouts and PRs to MongoDB Atlas. AI features remain disabled.
             </Text>
           </TouchableOpacity>
 
@@ -289,12 +289,12 @@ export default function SettingsScreen() {
             activeOpacity={0.8}
           >
             <View style={styles.modeCardTop}>
-              <View style={[styles.iconBox, { backgroundColor: 'rgba(245, 158, 11, 0.15)' }]}>
-                <Zap size={20} color="#F59E0B" />
+              <View style={[styles.iconBox, { backgroundColor: 'rgba(255, 90, 31, 0.12)' }]}>
+                <Zap size={18} color="#FF5A1F" />
               </View>
               <View style={styles.modeInfo}>
-                <Text style={styles.modeTitle}>⚡ Smart AI Mode</Text>
-                <Text style={styles.modeBadgeText}>Cloud Sync + OpenAI Parser</Text>
+                <Text style={styles.modeTitle}>Smart AI Mode</Text>
+                <Text style={styles.modeBadgeText}>Cloud Sync + AI Routine Parser</Text>
               </View>
               <View
                 style={[
@@ -304,17 +304,17 @@ export default function SettingsScreen() {
               />
             </View>
             <Text style={styles.modeDescription}>
-              Unlocks the natural-language input bar allowing 1-line routines to be parsed into biomechanically ordered structured workout cards.
+              Unlocks the natural-language input bar allowing 1-line routines to be parsed into biomechanically ordered workout cards.
             </Text>
           </TouchableOpacity>
         </View>
 
         {/* SECTION 2: REST TIMER CONFIGURATION */}
         <View style={styles.section}>
-          <Text style={styles.sectionLabel}>REST TIMER DURATION</Text>
+          <Text style={styles.sectionLabel}>Rest Timer</Text>
           <View style={styles.settingsRowCard}>
             <View style={styles.settingsRowLeft}>
-              <Clock size={20} color="#38BDF8" />
+              <Clock size={18} color="#FF5A1F" />
               <View>
                 <Text style={styles.settingsRowTitle}>Default Duration</Text>
                 <Text style={styles.settingsRowSubtitle}>
@@ -329,7 +329,7 @@ export default function SettingsScreen() {
                 style={styles.stepperBtn}
                 activeOpacity={0.7}
               >
-                <Minus size={16} color="#CBD5E1" />
+                <Minus size={15} color="#D4D4D8" />
               </TouchableOpacity>
 
               <Text style={styles.stepperValue}>{defaultRestDuration}s</Text>
@@ -339,7 +339,7 @@ export default function SettingsScreen() {
                 style={styles.stepperBtn}
                 activeOpacity={0.7}
               >
-                <Plus size={16} color="#CBD5E1" />
+                <Plus size={15} color="#D4D4D8" />
               </TouchableOpacity>
             </View>
           </View>
@@ -347,7 +347,7 @@ export default function SettingsScreen() {
 
         {/* SECTION 3: SYNC CENTER */}
         <View style={styles.section}>
-          <Text style={styles.sectionLabel}>SYNC CENTER</Text>
+          <Text style={styles.sectionLabel}>Cloud Sync</Text>
           <View style={styles.syncCard}>
             <View style={styles.syncHeader}>
               <View style={styles.syncInfo}>
@@ -362,11 +362,11 @@ export default function SettingsScreen() {
                 activeOpacity={0.8}
               >
                 {isSyncing ? (
-                  <ActivityIndicator size="small" color="#0B0F17" />
+                  <ActivityIndicator size="small" color="#09090B" />
                 ) : (
                   <>
-                    <RefreshCw size={14} color="#0B0F17" />
-                    <Text style={styles.syncBtnText}>Sync to Cloud</Text>
+                    <RefreshCw size={14} color="#09090B" />
+                    <Text style={styles.syncBtnText}>Sync Now</Text>
                   </>
                 )}
               </TouchableOpacity>
@@ -379,7 +379,7 @@ export default function SettingsScreen() {
           <View style={styles.section}>
             <View style={styles.serverHeaderRow}>
               <View style={styles.devBadgeRow}>
-                <Text style={styles.sectionLabel}>DEVELOPER • BACKEND CONFIG</Text>
+                <Text style={styles.sectionLabel}>Developer • Backend Config</Text>
               </View>
               <TouchableOpacity
                 onPress={handleHealthCheck}
@@ -387,7 +387,7 @@ export default function SettingsScreen() {
                 activeOpacity={0.7}
               >
                 {isCheckingHealth ? (
-                  <ActivityIndicator size="small" color="#38BDF8" />
+                  <ActivityIndicator size="small" color="#FF5A1F" />
                 ) : (
                   <Text style={styles.healthRefreshText}>Test Status</Text>
                 )}
@@ -447,7 +447,7 @@ export default function SettingsScreen() {
           style={styles.versionFooter}
         >
           <Text style={styles.versionText}>
-            TrackIt v1.0.0 {showDevSettings ? '• 🛠️ Dev Mode Active' : ''}
+            TrackIt v1.0.0 {showDevSettings ? '• Dev Mode Active' : ''}
           </Text>
           <Text style={styles.versionSub}>
             {showDevSettings
@@ -463,51 +463,51 @@ export default function SettingsScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#0B0F17',
+    backgroundColor: '#09090B',
   },
   scrollView: {
     flex: 1,
   },
   contentContainer: {
-    paddingHorizontal: 16,
-    paddingTop: Platform.OS === 'android' ? 32 : 16,
+    paddingHorizontal: 18,
+    paddingTop: Platform.OS === 'android' ? 36 : 18,
     paddingBottom: 110,
   },
   header: {
-    marginBottom: 20,
+    marginBottom: 22,
   },
   headerTitle: {
-    fontSize: 26,
-    fontWeight: '900',
-    color: '#F8FAFC',
-    letterSpacing: -0.5,
+    fontSize: 28,
+    fontWeight: '800',
+    color: '#FAFAFA',
+    letterSpacing: -0.8,
   },
   headerSubtitle: {
     fontSize: 13,
-    color: '#64748B',
+    color: '#71717A',
     marginTop: 4,
   },
   section: {
-    marginBottom: 22,
+    marginBottom: 24,
   },
   sectionLabel: {
-    color: '#64748B',
-    fontSize: 11,
-    fontWeight: '800',
-    letterSpacing: 1,
+    color: '#A1A1AA',
+    fontSize: 13,
+    fontWeight: '700',
+    letterSpacing: -0.1,
     marginBottom: 10,
   },
   modeCard: {
-    backgroundColor: '#151D2A',
+    backgroundColor: '#121215',
     borderWidth: 1,
-    borderColor: '#222F43',
-    borderRadius: 14,
-    padding: 14,
+    borderColor: 'rgba(255, 255, 255, 0.07)',
+    borderRadius: 16,
+    padding: 15,
     marginBottom: 10,
   },
   modeCardActive: {
-    borderColor: '#38BDF8',
-    backgroundColor: '#132238',
+    borderColor: 'rgba(255, 90, 31, 0.45)',
+    backgroundColor: '#171312',
   },
   modeCardTop: {
     flexDirection: 'row',
@@ -528,11 +528,11 @@ const styles = StyleSheet.create({
   modeTitle: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#F8FAFC',
+    color: '#FAFAFA',
   },
   modeBadgeText: {
     fontSize: 11,
-    color: '#94A3B8',
+    color: '#71717A',
     marginTop: 1,
   },
   radioDot: {
@@ -540,22 +540,22 @@ const styles = StyleSheet.create({
     height: 18,
     borderRadius: 9,
     borderWidth: 2,
-    borderColor: '#334155',
+    borderColor: '#3F3F46',
   },
   radioDotActive: {
-    borderColor: '#38BDF8',
-    backgroundColor: '#38BDF8',
+    borderColor: '#FF5A1F',
+    backgroundColor: '#FF5A1F',
   },
   modeDescription: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 12,
     lineHeight: 17,
   },
   settingsRowCard: {
-    backgroundColor: '#151D2A',
+    backgroundColor: '#121215',
     borderWidth: 1,
-    borderColor: '#222F43',
-    borderRadius: 14,
+    borderColor: 'rgba(255, 255, 255, 0.07)',
+    borderRadius: 16,
     padding: 14,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -568,22 +568,20 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   settingsRowTitle: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   settingsRowSubtitle: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 11,
     marginTop: 2,
   },
   stepperContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#0B0F17',
+    backgroundColor: '#18181C',
     borderRadius: 10,
-    borderWidth: 1,
-    borderColor: '#222F43',
     padding: 4,
     gap: 6,
   },
@@ -592,24 +590,24 @@ const styles = StyleSheet.create({
     height: 28,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 6,
-    backgroundColor: '#151D2A',
+    borderRadius: 7,
+    backgroundColor: '#27272A',
   },
   stepperValue: {
-    color: '#38BDF8',
+    color: '#FAFAFA',
     fontSize: 14,
-    fontWeight: '800',
+    fontWeight: '700',
     minWidth: 44,
     textAlign: 'center',
     fontVariant: ['tabular-nums'],
     fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
   },
   syncCard: {
-    backgroundColor: '#151D2A',
+    backgroundColor: '#121215',
     borderWidth: 1,
-    borderColor: '#222F43',
-    borderRadius: 14,
-    padding: 14,
+    borderColor: 'rgba(255, 255, 255, 0.07)',
+    borderRadius: 16,
+    padding: 15,
   },
   syncHeader: {
     flexDirection: 'row',
@@ -620,31 +618,31 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   syncTitle: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   syncCount: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 12,
     marginTop: 2,
   },
   syncBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#38BDF8',
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    borderRadius: 8,
+    backgroundColor: '#FAFAFA',
+    paddingVertical: 9,
+    paddingHorizontal: 14,
+    borderRadius: 10,
     gap: 6,
   },
   syncBtnDisabled: {
     opacity: 0.6,
   },
   syncBtnText: {
-    color: '#0B0F17',
+    color: '#09090B',
     fontSize: 12,
-    fontWeight: '800',
+    fontWeight: '700',
   },
   serverHeaderRow: {
     flexDirection: 'row',
@@ -656,24 +654,22 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   healthRefreshText: {
-    color: '#38BDF8',
+    color: '#FF5A1F',
     fontSize: 11,
     fontWeight: '700',
   },
   serverCard: {
-    backgroundColor: '#151D2A',
+    backgroundColor: '#121215',
     borderWidth: 1,
-    borderColor: '#222F43',
-    borderRadius: 14,
+    borderColor: 'rgba(255, 255, 255, 0.07)',
+    borderRadius: 16,
     padding: 14,
   },
   healthBanner: {
-    paddingVertical: 6,
+    paddingVertical: 7,
     paddingHorizontal: 10,
-    borderRadius: 8,
-    backgroundColor: '#0B0F17',
-    borderWidth: 1,
-    borderColor: '#222F43',
+    borderRadius: 9,
+    backgroundColor: '#18181C',
     marginBottom: 12,
   },
   healthRow: {
@@ -682,7 +678,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   healthOkText: {
-    color: '#10B981',
+    color: '#22C55E',
     fontSize: 11,
     fontWeight: '600',
     flex: 1,
@@ -694,7 +690,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   inputLabel: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 12,
     fontWeight: '600',
     marginBottom: 6,
@@ -705,38 +701,38 @@ const styles = StyleSheet.create({
   },
   urlInput: {
     flex: 1,
-    backgroundColor: '#0B0F17',
+    backgroundColor: '#18181C',
     borderWidth: 1,
-    borderColor: '#222F43',
-    borderRadius: 8,
+    borderColor: 'rgba(255, 255, 255, 0.08)',
+    borderRadius: 9,
     paddingHorizontal: 12,
     paddingVertical: 8,
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 13,
   },
   saveUrlBtn: {
-    backgroundColor: '#334155',
+    backgroundColor: '#27272A',
     paddingHorizontal: 14,
     justifyContent: 'center',
-    borderRadius: 8,
+    borderRadius: 9,
   },
   saveUrlText: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   urlHint: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 11,
     marginTop: 8,
     lineHeight: 15,
   },
   profileCard: {
-    backgroundColor: '#151D2A',
+    backgroundColor: '#121215',
     borderWidth: 1,
-    borderColor: '#222F43',
-    borderRadius: 14,
-    padding: 14,
+    borderColor: 'rgba(255, 255, 255, 0.07)',
+    borderRadius: 16,
+    padding: 15,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -751,14 +747,12 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: 'rgba(56, 189, 248, 0.15)',
-    borderWidth: 1,
-    borderColor: 'rgba(56, 189, 248, 0.3)',
+    backgroundColor: 'rgba(255, 90, 31, 0.14)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   avatarLetter: {
-    color: '#38BDF8',
+    color: '#FF5A1F',
     fontSize: 18,
     fontWeight: '800',
   },
@@ -766,12 +760,12 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   profileName: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 15,
-    fontWeight: '800',
+    fontWeight: '700',
   },
   profileEmail: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 12,
     marginTop: 1,
   },
@@ -779,7 +773,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: 'rgba(16, 185, 129, 0.12)',
+    backgroundColor: 'rgba(34, 197, 94, 0.1)',
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 4,
@@ -787,32 +781,30 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   verifiedText: {
-    color: '#10B981',
+    color: '#22C55E',
     fontSize: 10,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   logoutBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
     backgroundColor: 'rgba(239, 68, 68, 0.1)',
-    borderWidth: 1,
-    borderColor: 'rgba(239, 68, 68, 0.25)',
     paddingVertical: 8,
     paddingHorizontal: 12,
-    borderRadius: 8,
+    borderRadius: 9,
   },
   logoutText: {
     color: '#EF4444',
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   guestCard: {
-    backgroundColor: '#151D2A',
+    backgroundColor: '#121215',
     borderWidth: 1,
-    borderColor: '#222F43',
-    borderRadius: 14,
-    padding: 14,
+    borderColor: 'rgba(255, 255, 255, 0.07)',
+    borderRadius: 16,
+    padding: 15,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -828,9 +820,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#0B0F17',
-    borderWidth: 1,
-    borderColor: '#222F43',
+    backgroundColor: '#18181C',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -838,28 +828,28 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   guestTitle: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   guestSubtitle: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 11,
     marginTop: 2,
   },
   signInBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#38BDF8',
+    backgroundColor: '#FAFAFA',
     paddingVertical: 9,
-    paddingHorizontal: 12,
-    borderRadius: 8,
+    paddingHorizontal: 13,
+    borderRadius: 10,
     gap: 6,
   },
   signInBtnText: {
-    color: '#0B0F17',
+    color: '#09090B',
     fontSize: 12,
-    fontWeight: '800',
+    fontWeight: '700',
   },
   devBadgeRow: {
     flexDirection: 'row',
@@ -873,13 +863,12 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   versionText: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 12,
-    fontWeight: '700',
-    letterSpacing: 0.3,
+    fontWeight: '600',
   },
   versionSub: {
-    color: '#475569',
+    color: '#52525B',
     fontSize: 11,
     marginTop: 2,
   },

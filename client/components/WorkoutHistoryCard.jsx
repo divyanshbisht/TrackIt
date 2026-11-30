@@ -144,7 +144,7 @@ export default function WorkoutHistoryCard({ workout, onRepeat, onDelete }) {
             <View key={ex.exerciseId || exIdx} style={styles.exerciseItem}>
               <View style={styles.exTopRow}>
                 <View style={styles.exTitleRow}>
-                  <Dumbbell size={14} color="#38BDF8" />
+                  <Dumbbell size={14} color="#FF5A1F" />
                   <Text style={styles.exerciseName} numberOfLines={1}>
                     {ex.name}
                   </Text>
@@ -204,8 +204,8 @@ export default function WorkoutHistoryCard({ workout, onRepeat, onDelete }) {
           style={styles.repeatBtn}
           activeOpacity={0.85}
         >
-          <RotateCcw size={14} color="#0B0F17" strokeWidth={2.5} />
-          <Text style={styles.repeatBtnText}>Repeat Workout</Text>
+          <RotateCcw size={13} color="#09090B" strokeWidth={2.5} />
+          <Text style={styles.repeatBtnText}>Repeat</Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -214,10 +214,10 @@ export default function WorkoutHistoryCard({ workout, onRepeat, onDelete }) {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#0F172A',
+    backgroundColor: '#121215',
     borderWidth: 1,
-    borderColor: '#1E293B',
-    borderRadius: 14,
+    borderColor: 'rgba(255, 255, 255, 0.07)',
+    borderRadius: 16,
     padding: 16,
     marginBottom: 12,
   },
@@ -228,22 +228,19 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   headerLeft: {
-    gap: 6,
+    gap: 5,
   },
   splitBadge: {
     alignSelf: 'flex-start',
-    backgroundColor: 'rgba(56, 189, 248, 0.12)',
+    backgroundColor: 'rgba(255, 90, 31, 0.1)',
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 6,
-    borderWidth: 1,
-    borderColor: 'rgba(56, 189, 248, 0.25)',
   },
   splitBadgeText: {
-    color: '#38BDF8',
+    color: '#FF5A1F',
     fontSize: 12,
     fontWeight: '700',
-    letterSpacing: 0.3,
   },
   dateRow: {
     flexDirection: 'row',
@@ -251,7 +248,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   dateText: {
-    color: '#94A3B8',
+    color: '#71717A',
     fontSize: 12,
     fontWeight: '500',
   },
@@ -263,14 +260,14 @@ const styles = StyleSheet.create({
   durationBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#1E293B',
+    backgroundColor: '#18181C',
     paddingHorizontal: 8,
     paddingVertical: 4,
-    borderRadius: 6,
+    borderRadius: 7,
     gap: 4,
   },
   durationText: {
-    color: '#F8FAFC',
+    color: '#D4D4D8',
     fontSize: 11,
     fontWeight: '600',
   },
@@ -282,10 +279,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-around',
-    backgroundColor: '#162032',
-    borderWidth: 1,
-    borderColor: '#222F43',
-    borderRadius: 10,
+    backgroundColor: '#18181C',
+    borderRadius: 11,
     paddingVertical: 10,
     marginBottom: 14,
   },
@@ -293,29 +288,30 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   statValue: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 15,
     fontWeight: '700',
+    fontVariant: ['tabular-nums'],
   },
   statLabel: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 9,
-    fontWeight: '700',
-    letterSpacing: 0.8,
+    fontWeight: '600',
+    letterSpacing: 0.6,
     marginTop: 2,
   },
   statDivider: {
     width: 1,
     height: 20,
-    backgroundColor: '#222F43',
+    backgroundColor: 'rgba(255, 255, 255, 0.06)',
   },
   exercisesList: {
     gap: 10,
   },
   exerciseItem: {
     borderBottomWidth: 1,
-    borderBottomColor: '#1E293B44',
-    paddingBottom: 8,
+    borderBottomColor: 'rgba(255, 255, 255, 0.05)',
+    paddingBottom: 9,
   },
   exTopRow: {
     flexDirection: 'row',
@@ -330,13 +326,13 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   exerciseName: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 14,
     fontWeight: '600',
     flex: 1,
   },
   exSetCount: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 11,
     fontWeight: '500',
   },
@@ -349,36 +345,35 @@ const styles = StyleSheet.create({
   setChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#162032',
-    borderWidth: 1,
-    borderColor: '#222F43',
+    backgroundColor: '#18181C',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 6,
     gap: 4,
   },
   setChipDone: {
-    borderColor: 'rgba(16, 185, 129, 0.3)',
+    borderWidth: 1,
+    borderColor: 'rgba(34, 197, 94, 0.25)',
   },
   setChipSkipped: {
-    opacity: 0.6,
+    opacity: 0.5,
   },
   setChipType: {
     fontSize: 10,
     fontWeight: '700',
   },
   setChipWeight: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   setChipReps: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 11,
     fontWeight: '500',
   },
   moreSetsText: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 11,
     fontWeight: '500',
   },
@@ -389,7 +384,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
     paddingTop: 10,
     borderTopWidth: 1,
-    borderTopColor: '#1E293B',
+    borderTopColor: 'rgba(255, 255, 255, 0.05)',
   },
   expandToggle: {
     flexDirection: 'row',
@@ -398,21 +393,21 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   expandToggleText: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 12,
     fontWeight: '600',
   },
   repeatBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#38BDF8',
+    backgroundColor: '#FAFAFA',
     paddingVertical: 7,
-    paddingHorizontal: 12,
-    borderRadius: 8,
+    paddingHorizontal: 13,
+    borderRadius: 9,
     gap: 6,
   },
   repeatBtnText: {
-    color: '#0B0F17',
+    color: '#09090B',
     fontSize: 12,
     fontWeight: '700',
   },

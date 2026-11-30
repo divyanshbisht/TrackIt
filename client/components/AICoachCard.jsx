@@ -48,8 +48,8 @@ export default function AICoachCard({ activeSplit = 'Push Day', refreshTrigger =
     return (
       <View style={styles.card}>
         <View style={styles.loadingRow}>
-          <ActivityIndicator size="small" color="#38BDF8" />
-          <Text style={styles.loadingText}>AI Coach analyzing your workout history...</Text>
+          <ActivityIndicator size="small" color="#FF5A1F" />
+          <Text style={styles.loadingText}>Analyzing your training volume...</Text>
         </View>
       </View>
     );
@@ -62,14 +62,14 @@ export default function AICoachCard({ activeSplit = 'Push Day', refreshTrigger =
   const getStatusBadge = () => {
     switch (insights.status) {
       case 'plateau_warning':
-        return { label: 'PLATEAU DETECTED', bg: 'rgba(239, 68, 68, 0.15)', text: '#EF4444', border: 'rgba(239, 68, 68, 0.3)' };
+        return { label: 'Plateau Detected', bg: 'rgba(239, 68, 68, 0.12)', text: '#EF4444', border: 'rgba(239, 68, 68, 0.28)' };
       case 'volume_imbalance':
-        return { label: 'VOLUME IMBALANCE', bg: 'rgba(245, 158, 11, 0.15)', text: '#F59E0B', border: 'rgba(245, 158, 11, 0.3)' };
+        return { label: 'Volume Imbalance', bg: 'rgba(245, 158, 11, 0.12)', text: '#F59E0B', border: 'rgba(245, 158, 11, 0.28)' };
       case 'getting_started':
-        return { label: 'NEW ATHLETE', bg: 'rgba(56, 189, 248, 0.15)', text: '#38BDF8', border: 'rgba(56, 189, 248, 0.3)' };
+        return { label: 'Getting Started', bg: 'rgba(255, 90, 31, 0.12)', text: '#FF5A1F', border: 'rgba(255, 90, 31, 0.28)' };
       case 'optimal':
       default:
-        return { label: 'OVERLOAD ON TRACK', bg: 'rgba(16, 185, 129, 0.15)', text: '#10B981', border: 'rgba(16, 185, 129, 0.3)' };
+        return { label: 'On Track', bg: 'rgba(34, 197, 94, 0.12)', text: '#22C55E', border: 'rgba(34, 197, 94, 0.28)' };
     }
   };
 
@@ -83,10 +83,10 @@ export default function AICoachCard({ activeSplit = 'Push Day', refreshTrigger =
       <View style={styles.header}>
         <View style={styles.headerLeft}>
           <View style={styles.iconCircle}>
-            <Sparkles size={16} color="#38BDF8" />
+            <Sparkles size={16} color="#FF5A1F" />
           </View>
           <View>
-            <Text style={styles.titleLabel}>AI STRENGTH COACH</Text>
+            <Text style={styles.titleLabel}>Training Coach</Text>
             <View style={[styles.statusBadge, { backgroundColor: badge.bg, borderColor: badge.border }]}>
               <Text style={[styles.statusBadgeText, { color: badge.text }]}>{badge.label}</Text>
             </View>
@@ -100,9 +100,9 @@ export default function AICoachCard({ activeSplit = 'Push Day', refreshTrigger =
           disabled={isLoading}
         >
           {isLoading ? (
-            <ActivityIndicator size="small" color="#38BDF8" />
+            <ActivityIndicator size="small" color="#FF5A1F" />
           ) : (
-            <RefreshCw size={14} color="#64748B" />
+            <RefreshCw size={14} color="#71717A" />
           )}
         </TouchableOpacity>
       </View>
@@ -127,7 +127,7 @@ export default function AICoachCard({ activeSplit = 'Push Day', refreshTrigger =
               </View>
               <Text style={styles.plateauObservation}>{p.observation}</Text>
               <View style={styles.prescriptionBox}>
-                <Text style={styles.prescriptionLabel}>🎯 PRESCRIPTION:</Text>
+                <Text style={styles.prescriptionLabel}>PRESCRIPTION</Text>
                 <Text style={styles.prescriptionText}>{p.prescription}</Text>
               </View>
             </View>
@@ -139,7 +139,7 @@ export default function AICoachCard({ activeSplit = 'Push Day', refreshTrigger =
       {(volume.pushSets > 0 || volume.pullSets > 0 || volume.legsSets > 0) && (
         <View style={styles.volumeBox}>
           <View style={styles.volumeHeaderRow}>
-            <Scale size={14} color="#38BDF8" />
+            <Scale size={14} color="#FF5A1F" />
             <Text style={styles.volumeHeaderTitle}>Volume Balance (Recent Sets)</Text>
           </View>
 
@@ -192,12 +192,12 @@ export default function AICoachCard({ activeSplit = 'Push Day', refreshTrigger =
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#0F172A',
+    backgroundColor: '#121215',
     borderWidth: 1,
-    borderColor: '#222F43',
-    borderRadius: 16,
-    padding: 16,
-    marginTop: 14,
+    borderColor: 'rgba(255, 255, 255, 0.07)',
+    borderRadius: 18,
+    padding: 18,
+    marginTop: 16,
     marginBottom: 8,
   },
   loadingRow: {
@@ -207,7 +207,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   loadingText: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 12,
     fontWeight: '500',
   },
@@ -215,7 +215,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
-    marginBottom: 10,
+    marginBottom: 12,
   },
   headerLeft: {
     flexDirection: 'row',
@@ -225,16 +225,15 @@ const styles = StyleSheet.create({
   iconCircle: {
     width: 36,
     height: 36,
-    borderRadius: 10,
-    backgroundColor: 'rgba(56, 189, 248, 0.12)',
+    borderRadius: 11,
+    backgroundColor: 'rgba(255, 90, 31, 0.12)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   titleLabel: {
-    color: '#64748B',
-    fontSize: 10,
-    fontWeight: '800',
-    letterSpacing: 0.8,
+    color: '#A1A1AA',
+    fontSize: 11,
+    fontWeight: '600',
   },
   statusBadge: {
     paddingHorizontal: 8,
@@ -245,37 +244,37 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   statusBadgeText: {
-    fontSize: 9,
-    fontWeight: '800',
-    letterSpacing: 0.4,
+    fontSize: 10,
+    fontWeight: '700',
   },
   refreshBtn: {
-    width: 28,
-    height: 28,
-    borderRadius: 6,
-    backgroundColor: '#162032',
+    width: 30,
+    height: 30,
+    borderRadius: 8,
+    backgroundColor: '#18181C',
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#222F43',
+    borderColor: 'rgba(255, 255, 255, 0.07)',
   },
   headlineText: {
-    color: '#F8FAFC',
-    fontSize: 15,
-    fontWeight: '800',
+    color: '#FAFAFA',
+    fontSize: 16,
+    fontWeight: '700',
+    letterSpacing: -0.3,
     marginTop: 4,
     marginBottom: 4,
   },
   overviewText: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 12,
-    lineHeight: 17,
-    marginBottom: 12,
+    lineHeight: 18,
+    marginBottom: 14,
   },
   plateauContainer: {
-    backgroundColor: 'rgba(239, 68, 68, 0.08)',
+    backgroundColor: 'rgba(239, 68, 68, 0.07)',
     borderWidth: 1,
-    borderColor: 'rgba(239, 68, 68, 0.25)',
+    borderColor: 'rgba(239, 68, 68, 0.22)',
     borderRadius: 12,
     padding: 12,
     marginBottom: 12,
@@ -289,8 +288,7 @@ const styles = StyleSheet.create({
   plateauHeaderTitle: {
     color: '#EF4444',
     fontSize: 12,
-    fontWeight: '800',
-    letterSpacing: 0.2,
+    fontWeight: '700',
   },
   plateauItem: {
     marginTop: 4,
@@ -302,9 +300,9 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   plateauExName: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   plateauMetric: {
     color: '#F59E0B',
@@ -312,36 +310,34 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   plateauObservation: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 11,
     marginBottom: 6,
     lineHeight: 15,
   },
   prescriptionBox: {
-    backgroundColor: '#162032',
-    borderLeftWidth: 3,
-    borderLeftColor: '#F59E0B',
-    paddingHorizontal: 8,
-    paddingVertical: 6,
-    borderRadius: 4,
+    backgroundColor: '#18181C',
+    borderLeftWidth: 2,
+    borderLeftColor: '#FF5A1F',
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+    borderRadius: 6,
   },
   prescriptionLabel: {
-    color: '#F59E0B',
+    color: '#FF5A1F',
     fontSize: 9,
-    fontWeight: '800',
+    fontWeight: '700',
     letterSpacing: 0.5,
     marginBottom: 2,
   },
   prescriptionText: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 11,
-    fontWeight: '600',
-    lineHeight: 15,
+    fontWeight: '500',
+    lineHeight: 16,
   },
   volumeBox: {
-    backgroundColor: '#162032',
-    borderWidth: 1,
-    borderColor: '#222F43',
+    backgroundColor: '#18181C',
     borderRadius: 12,
     padding: 12,
     marginBottom: 12,
@@ -353,10 +349,9 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   volumeHeaderTitle: {
-    color: '#38BDF8',
-    fontSize: 11,
-    fontWeight: '800',
-    letterSpacing: 0.4,
+    color: '#D4D4D8',
+    fontSize: 12,
+    fontWeight: '600',
   },
   volumePillsRow: {
     flexDirection: 'row',
@@ -365,33 +360,31 @@ const styles = StyleSheet.create({
   },
   volumePill: {
     flex: 1,
-    backgroundColor: '#0F172A',
-    borderWidth: 1,
-    borderColor: '#222F43',
+    backgroundColor: '#121215',
     borderRadius: 8,
-    paddingVertical: 6,
+    paddingVertical: 7,
     alignItems: 'center',
   },
   volumePillLabel: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 9,
     fontWeight: '700',
   },
   volumePillValue: {
-    color: '#F8FAFC',
-    fontSize: 12,
-    fontWeight: '800',
+    color: '#FAFAFA',
+    fontSize: 13,
+    fontWeight: '700',
     marginTop: 2,
   },
   volumeSummaryText: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 11,
-    lineHeight: 15,
+    lineHeight: 16,
   },
   targetCard: {
-    backgroundColor: 'rgba(245, 158, 11, 0.08)',
+    backgroundColor: 'rgba(255, 90, 31, 0.07)',
     borderWidth: 1,
-    borderColor: 'rgba(245, 158, 11, 0.25)',
+    borderColor: 'rgba(255, 90, 31, 0.2)',
     borderRadius: 12,
     padding: 12,
   },
@@ -402,26 +395,25 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   targetHeaderTitle: {
-    color: '#F59E0B',
-    fontSize: 11,
-    fontWeight: '800',
-    letterSpacing: 0.3,
+    color: '#FF5A1F',
+    fontSize: 12,
+    fontWeight: '700',
   },
   targetContent: {
     gap: 4,
   },
   targetKeyEx: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 11,
   },
   targetKeyExBold: {
-    color: '#F8FAFC',
-    fontWeight: '700',
+    color: '#FAFAFA',
+    fontWeight: '600',
   },
   targetActionText: {
-    color: '#F8FAFC',
+    color: '#E4E4E7',
     fontSize: 12,
-    fontWeight: '600',
-    lineHeight: 16,
+    fontWeight: '500',
+    lineHeight: 17,
   },
 });

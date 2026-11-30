@@ -21,9 +21,9 @@ import {
 import { useWorkoutStore } from '../store/useWorkoutStore';
 
 const TYPE_CONFIG = {
-  regular: { label: 'R', bg: '#334155', text: '#F8FAFC', name: 'Regular' },
-  warmup: { label: 'W', bg: '#F59E0B', text: '#0B0F17', name: 'Warmup' },
-  drop: { label: 'D', bg: '#8B5CF6', text: '#FFFFFF', name: 'Drop Set' },
+  regular: { label: 'R', bg: '#27272A', text: '#FAFAFA', name: 'Regular' },
+  warmup: { label: 'W', bg: '#F59E0B', text: '#09090B', name: 'Warmup' },
+  drop: { label: 'D', bg: '#A855F7', text: '#FFFFFF', name: 'Drop Set' },
   failure: { label: 'F', bg: '#EF4444', text: '#FFFFFF', name: 'Failure' },
 };
 
@@ -92,7 +92,7 @@ export default function ExerciseTrackerCard({
           ) : null}
 
           <View style={styles.iconCircle}>
-            <Dumbbell size={16} color="#38BDF8" />
+            <Dumbbell size={15} color="#FF5A1F" />
           </View>
           <View style={styles.titleContainer}>
             <Text style={styles.exerciseName} numberOfLines={1}>
@@ -147,7 +147,7 @@ export default function ExerciseTrackerCard({
             accessibilityLabel="Edit exercise"
             activeOpacity={0.7}
           >
-            <Pencil size={15} color="#38BDF8" />
+            <Pencil size={15} color="#A1A1AA" />
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -156,7 +156,7 @@ export default function ExerciseTrackerCard({
             accessibilityLabel="Remove exercise"
             activeOpacity={0.7}
           >
-            <Trash2 size={16} color="#64748B" />
+            <Trash2 size={16} color="#71717A" />
           </TouchableOpacity>
         </View>
       </View>
@@ -258,7 +258,7 @@ export default function ExerciseTrackerCard({
               >
                 <Check
                   size={16}
-                  color={set.isCompleted ? '#0B0F17' : '#475569'}
+                  color={set.isCompleted ? '#09090B' : '#52525B'}
                   strokeWidth={3}
                 />
               </TouchableOpacity>
@@ -274,8 +274,8 @@ export default function ExerciseTrackerCard({
           style={styles.addSetButton}
           activeOpacity={0.7}
         >
-          <Plus size={14} color="#38BDF8" />
-          <Text style={styles.addSetButtonText}>Add / Copy Set</Text>
+          <Plus size={14} color="#FAFAFA" />
+          <Text style={styles.addSetButtonText}>Add Set</Text>
         </TouchableOpacity>
 
         {exercise.sets.length > 1 && (
@@ -294,16 +294,16 @@ export default function ExerciseTrackerCard({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#151D2A',
-    borderRadius: 14,
+    backgroundColor: '#121215',
+    borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#222F43',
-    padding: 14,
+    borderColor: 'rgba(255, 255, 255, 0.07)',
+    padding: 16,
     marginBottom: 14,
   },
   cardDragOver: {
-    borderColor: '#38BDF8',
-    backgroundColor: '#1E293B',
+    borderColor: '#FF5A1F',
+    backgroundColor: '#18181C',
     transform: [{ scale: 1.01 }],
   },
   dragGrip: {
@@ -318,7 +318,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingBottom: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#222F43',
+    borderBottomColor: 'rgba(255, 255, 255, 0.06)',
   },
   headerLeft: {
     flexDirection: 'row',
@@ -329,10 +329,8 @@ const styles = StyleSheet.create({
   iconCircle: {
     width: 32,
     height: 32,
-    borderRadius: 16,
-    backgroundColor: '#0B0F17',
-    borderWidth: 1,
-    borderColor: '#222F43',
+    borderRadius: 10,
+    backgroundColor: 'rgba(255, 90, 31, 0.1)',
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 10,
@@ -341,9 +339,9 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   exerciseName: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: '700',
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     letterSpacing: -0.2,
   },
   badgeRow: {
@@ -353,33 +351,28 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   muscleBadge: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#18181C',
     paddingHorizontal: 7,
     paddingVertical: 2,
-    borderRadius: 4,
-    borderWidth: 1,
-    borderColor: '#334155',
+    borderRadius: 5,
   },
   muscleBadgeText: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 10,
     fontWeight: '600',
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    letterSpacing: 0.2,
   },
   compoundBadge: {
-    backgroundColor: 'rgba(56, 189, 248, 0.12)',
+    backgroundColor: 'rgba(255, 90, 31, 0.1)',
     paddingHorizontal: 7,
     paddingVertical: 2,
-    borderRadius: 4,
-    borderWidth: 1,
-    borderColor: 'rgba(56, 189, 248, 0.3)',
+    borderRadius: 5,
   },
   compoundBadgeText: {
-    color: '#38BDF8',
+    color: '#FF5A1F',
     fontSize: 10,
     fontWeight: '600',
-    letterSpacing: 0.4,
+    letterSpacing: 0.2,
   },
   headerRight: {
     flexDirection: 'row',
@@ -388,10 +381,8 @@ const styles = StyleSheet.create({
   },
   arrowGroup: {
     flexDirection: 'row',
-    backgroundColor: '#0B0F17',
-    borderRadius: 6,
-    borderWidth: 1,
-    borderColor: '#222F43',
+    backgroundColor: '#18181C',
+    borderRadius: 7,
     marginRight: 4,
   },
   arrowBtn: {
@@ -399,30 +390,28 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
   },
   arrowBtnDisabled: {
-    opacity: 0.4,
+    opacity: 0.35,
   },
   editExBtn: {
     padding: 6,
-    borderRadius: 6,
-    backgroundColor: 'rgba(56, 189, 248, 0.08)',
+    borderRadius: 7,
+    backgroundColor: '#18181C',
   },
   deleteExBtn: {
     padding: 6,
-    borderRadius: 6,
+    borderRadius: 7,
   },
   tableHeaderRow: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 8,
     marginTop: 4,
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(34, 47, 67, 0.5)',
   },
   columnLabel: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 10,
-    fontWeight: '700',
-    letterSpacing: 0.8,
+    fontWeight: '600',
+    letterSpacing: 0.6,
   },
   colSet: {
     width: 34,
@@ -451,14 +440,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 6,
-    borderRadius: 8,
+    borderRadius: 10,
     marginVertical: 2,
   },
   completedSetRow: {
-    backgroundColor: 'rgba(16, 185, 129, 0.06)',
+    backgroundColor: 'rgba(34, 197, 94, 0.06)',
   },
   setNumberText: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 13,
     fontWeight: '700',
     fontVariant: ['tabular-nums'],
@@ -472,81 +461,81 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   typeBadgeText: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: '800',
   },
   prevText: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 12,
     fontVariant: ['tabular-nums'],
     fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
   },
   input: {
-    backgroundColor: '#0B0F17',
+    backgroundColor: '#18181C',
     borderWidth: 1,
-    borderColor: '#222F43',
-    borderRadius: 6,
-    color: '#F8FAFC',
+    borderColor: 'rgba(255, 255, 255, 0.06)',
+    borderRadius: 8,
+    color: '#FAFAFA',
     fontSize: 14,
     fontWeight: '600',
     textAlign: 'center',
-    paddingVertical: Platform.OS === 'ios' ? 6 : 4,
+    paddingVertical: Platform.OS === 'ios' ? 7 : 5,
     paddingHorizontal: 4,
     fontVariant: ['tabular-nums'],
     fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
   },
   inputCompleted: {
-    borderColor: 'rgba(16, 185, 129, 0.4)',
-    color: '#10B981',
+    borderColor: 'rgba(34, 197, 94, 0.35)',
+    color: '#22C55E',
   },
   checkButton: {
     width: 32,
     height: 32,
-    borderRadius: 8,
+    borderRadius: 9,
     alignItems: 'center',
     justifyContent: 'center',
   },
   checkButtonInactive: {
-    backgroundColor: '#0B0F17',
+    backgroundColor: '#18181C',
     borderWidth: 1,
-    borderColor: '#222F43',
+    borderColor: 'rgba(255, 255, 255, 0.08)',
   },
   checkButtonActive: {
-    backgroundColor: '#10B981',
+    backgroundColor: '#22C55E',
     borderWidth: 1,
-    borderColor: '#10B981',
+    borderColor: '#22C55E',
   },
   footerRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginTop: 10,
-    paddingTop: 8,
+    paddingTop: 10,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(34, 47, 67, 0.4)',
+    borderTopColor: 'rgba(255, 255, 255, 0.05)',
   },
   addSetButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(56, 189, 248, 0.08)',
-    paddingVertical: 6,
+    backgroundColor: '#18181C',
+    paddingVertical: 7,
     paddingHorizontal: 12,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: 'rgba(56, 189, 248, 0.25)',
-    gap: 6,
+    borderColor: 'rgba(255, 255, 255, 0.08)',
+    gap: 5,
   },
   addSetButtonText: {
-    color: '#38BDF8',
+    color: '#FAFAFA',
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   removeSetButton: {
     paddingVertical: 6,
     paddingHorizontal: 8,
   },
   removeSetButtonText: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 11,
     fontWeight: '500',
   },

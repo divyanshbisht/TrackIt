@@ -94,7 +94,7 @@ export default function CustomizeSplitModal({
           <View style={styles.header}>
             <View style={styles.headerTitleRow}>
               <View style={styles.iconBox}>
-                <Dumbbell size={18} color="#38BDF8" />
+                <Dumbbell size={18} color="#FF5A1F" />
               </View>
               <View>
                 <Text style={styles.title}>Customize Split</Text>
@@ -102,7 +102,7 @@ export default function CustomizeSplitModal({
               </View>
             </View>
             <TouchableOpacity onPress={onClose} style={styles.closeBtn} activeOpacity={0.7}>
-              <X size={20} color="#94A3B8" />
+              <X size={20} color="#A1A1AA" />
             </TouchableOpacity>
           </View>
 
@@ -155,7 +155,7 @@ export default function CustomizeSplitModal({
                         style={[styles.arrowBtn, idx === 0 && styles.arrowBtnDisabled]}
                         activeOpacity={0.7}
                       >
-                        <ChevronUp size={14} color={idx === 0 ? '#334155' : '#94A3B8'} />
+                        <ChevronUp size={14} color={idx === 0 ? '#27272A' : '#A1A1AA'} />
                       </TouchableOpacity>
                       <TouchableOpacity
                         onPress={() => handleMoveExercise(idx, idx + 1)}
@@ -168,7 +168,7 @@ export default function CustomizeSplitModal({
                       >
                         <ChevronDown
                           size={14}
-                          color={idx === exercises.length - 1 ? '#334155' : '#94A3B8'}
+                          color={idx === exercises.length - 1 ? '#27272A' : '#A1A1AA'}
                         />
                       </TouchableOpacity>
                     </View>
@@ -179,7 +179,7 @@ export default function CustomizeSplitModal({
                     style={styles.trashBtn}
                     activeOpacity={0.7}
                   >
-                    <Trash2 size={16} color="#64748B" />
+                    <Trash2 size={16} color="#71717A" />
                   </TouchableOpacity>
                 </View>
               ))
@@ -195,7 +195,7 @@ export default function CustomizeSplitModal({
               style={styles.addBtn}
               activeOpacity={0.8}
             >
-              <Plus size={16} color="#38BDF8" />
+              <Plus size={16} color="#FF5A1F" />
               <Text style={styles.addBtnText}>+ Add Exercise to Split</Text>
             </TouchableOpacity>
           </ScrollView>
@@ -206,7 +206,7 @@ export default function CustomizeSplitModal({
               <Text style={styles.cancelBtnText}>Cancel</Text>
             </TouchableOpacity>
             <TouchableOpacity onPress={handleSave} style={styles.saveBtn} activeOpacity={0.85}>
-              <Check size={18} color="#0B0F17" strokeWidth={2.5} />
+              <Check size={18} color="#09090B" strokeWidth={2.5} />
               <Text style={styles.saveBtnText}>Save Routine</Text>
             </TouchableOpacity>
           </View>
@@ -234,10 +234,10 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 540,
     maxHeight: '90%',
-    backgroundColor: '#0F172A',
+    backgroundColor: '#121215',
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#1E293B',
+    borderColor: '#1E1E24',
     overflow: 'hidden',
     ...Platform.select({
       web: {
@@ -253,7 +253,7 @@ const styles = StyleSheet.create({
     paddingTop: 18,
     paddingBottom: 14,
     borderBottomWidth: 1,
-    borderBottomColor: '#1E293B',
+    borderBottomColor: '#1E1E24',
   },
   headerTitleRow: {
     flexDirection: 'row',
@@ -271,11 +271,11 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 17,
     fontWeight: '700',
-    color: '#F8FAFC',
+    color: '#FAFAFA',
   },
   subtitle: {
     fontSize: 12,
-    color: '#38BDF8',
+    color: '#FF5A1F',
     fontWeight: '600',
     marginTop: 2,
   },
@@ -289,16 +289,16 @@ const styles = StyleSheet.create({
   },
   sectionHelp: {
     fontSize: 13,
-    color: '#94A3B8',
+    color: '#A1A1AA',
     lineHeight: 18,
     marginBottom: 16,
   },
   exCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#162032',
+    backgroundColor: '#18181C',
     borderWidth: 1,
-    borderColor: '#222F43',
+    borderColor: 'rgba(255, 255, 255, 0.08)',
     borderRadius: 10,
     padding: 12,
     marginBottom: 8,
@@ -308,7 +308,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   exName: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 14,
     fontWeight: '600',
   },
@@ -319,13 +319,13 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   badge: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#1E1E24',
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 4,
   },
   badgeText: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 10,
     fontWeight: '600',
   },
@@ -336,17 +336,17 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   compoundText: {
-    color: '#38BDF8',
+    color: '#FF5A1F',
     fontSize: 10,
     fontWeight: '600',
   },
   setsControl: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#0B0F17',
+    backgroundColor: '#09090B',
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: '#222F43',
+    borderColor: 'rgba(255, 255, 255, 0.08)',
     paddingHorizontal: 4,
   },
   adjustBtn: {
@@ -354,12 +354,12 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   adjustBtnText: {
-    color: '#38BDF8',
+    color: '#FF5A1F',
     fontSize: 15,
     fontWeight: '700',
   },
   setsText: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 12,
     fontWeight: '600',
     paddingHorizontal: 4,
@@ -369,10 +369,10 @@ const styles = StyleSheet.create({
   },
   arrowGroup: {
     flexDirection: 'row',
-    backgroundColor: '#0B0F17',
+    backgroundColor: '#09090B',
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: '#222F43',
+    borderColor: 'rgba(255, 255, 255, 0.08)',
   },
   arrowBtn: {
     paddingHorizontal: 5,
@@ -387,12 +387,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   emptyText: {
-    color: '#F8FAFC',
+    color: '#FAFAFA',
     fontSize: 14,
     fontWeight: '600',
   },
   emptySub: {
-    color: '#64748B',
+    color: '#71717A',
     fontSize: 12,
     marginTop: 4,
   },
@@ -400,9 +400,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#1E293B',
+    backgroundColor: '#1E1E24',
     borderWidth: 1,
-    borderColor: '#38BDF844',
+    borderColor: '#FF5A1F44',
     borderStyle: 'dashed',
     borderRadius: 10,
     paddingVertical: 12,
@@ -411,7 +411,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   addBtnText: {
-    color: '#38BDF8',
+    color: '#FF5A1F',
     fontSize: 14,
     fontWeight: '600',
   },
@@ -423,8 +423,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 14,
     borderTopWidth: 1,
-    borderTopColor: '#1E293B',
-    backgroundColor: '#0F172A',
+    borderTopColor: '#1E1E24',
+    backgroundColor: '#121215',
   },
   cancelBtn: {
     paddingVertical: 10,
@@ -432,21 +432,21 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   cancelBtnText: {
-    color: '#94A3B8',
+    color: '#A1A1AA',
     fontSize: 14,
     fontWeight: '600',
   },
   saveBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#38BDF8',
+    backgroundColor: '#FF5A1F',
     paddingVertical: 10,
     paddingHorizontal: 18,
     borderRadius: 8,
     gap: 6,
   },
   saveBtnText: {
-    color: '#0B0F17',
+    color: '#09090B',
     fontSize: 14,
     fontWeight: '700',
   },
