@@ -53,6 +53,25 @@ export default function SettingsScreen() {
   const [serverHealth, setServerHealth] = useState(null);
   const [isCheckingHealth, setIsCheckingHealth] = useState(false);
   const [customUrl, setCustomUrl] = useState(apiBaseUrl);
+  const [showDevSettings, setShowDevSettings] = useState(false);
+  const [devTapCount, setDevTapCount] = useState(0);
+
+  const handleVersionTap = () => {
+    const nextCount = devTapCount + 1;
+    if (nextCount >= 5) {
+      const willShow = !showDevSettings;
+      setShowDevSettings(willShow);
+      setDevTapCount(0);
+      Alert.alert(
+        willShow ? '🛠️ Developer Mode Enabled' : '🔒 Developer Mode Hidden',
+        willShow
+          ? 'Backend API and server diagnostic controls are now visible.'
+          : 'Developer controls have been concealed.'
+      );
+    } else {
+      setDevTapCount(nextCount);
+    }
+  };
 
   const loadLocalStats = async () => {
     try {
@@ -355,67 +374,87 @@ export default function SettingsScreen() {
           </View>
         </View>
 
-        {/* SECTION 4: SERVER API CONNECTION */}
-        <View style={styles.section}>
-          <View style={styles.serverHeaderRow}>
-            <Text style={styles.sectionLabel}>BACKEND API CONFIGURATION</Text>
-            <TouchableOpacity
-              onPress={handleHealthCheck}
-              style={styles.healthRefreshBtn}
-              activeOpacity={0.7}
-            >
-              {isCheckingHealth ? (
-                <ActivityIndicator size="small" color="#38BDF8" />
-              ) : (
-                <Text style={styles.healthRefreshText}>Test Status</Text>
-              )}
-            </TouchableOpacity>
-          </View>
-
-          <View style={styles.serverCard}>
-            {serverHealth && (
-              <View style={styles.healthBanner}>
-                {serverHealth.status === 'ok' ? (
-                  <View style={styles.healthRow}>
-                    <CheckCircle2 size={16} color="#10B981" />
-                    <Text style={styles.healthOkText}>
-                      API Connected • Mongo: {serverHealth.mongoConnected ? 'Online' : 'In-Memory'} • AI: {serverHealth.openaiReady ? 'OpenAI' : 'Rule Engine'}
-                    </Text>
-                  </View>
-                ) : (
-                  <View style={styles.healthRow}>
-                    <AlertCircle size={16} color="#EF4444" />
-                    <Text style={styles.healthErrText}>
-                      Backend Offline ({serverHealth.error || 'Check server'})
-                    </Text>
-                  </View>
-                )}
+        {/* SECTION 4: SERVER API CONNECTION (Owner / Developer Mode Only) */}
+        {showDevSettings && (
+          <View style={styles.section}>
+            <View style={styles.serverHeaderRow}>
+              <View style={styles.devBadgeRow}>
+                <Text style={styles.sectionLabel}>DEVELOPER • BACKEND CONFIG</Text>
               </View>
-            )}
-
-            <Text style={styles.inputLabel}>Server Base URL</Text>
-            <View style={styles.apiUrlRow}>
-              <TextInput
-                style={styles.urlInput}
-                value={customUrl}
-                onChangeText={setCustomUrl}
-                placeholder="http://localhost:5000"
-                placeholderTextColor="#64748B"
-                autoCapitalize="none"
-              />
               <TouchableOpacity
-                onPress={handleSaveApiUrl}
-                style={styles.saveUrlBtn}
+                onPress={handleHealthCheck}
+                style={styles.healthRefreshBtn}
                 activeOpacity={0.7}
               >
-                <Text style={styles.saveUrlText}>Save</Text>
+                {isCheckingHealth ? (
+                  <ActivityIndicator size="small" color="#38BDF8" />
+                ) : (
+                  <Text style={styles.healthRefreshText}>Test Status</Text>
+                )}
               </TouchableOpacity>
             </View>
-            <Text style={styles.urlHint}>
-              Use your machine's LAN IP (e.g. http://192.168.1.X:5000) when testing on physical devices via Expo Go.
-            </Text>
+
+            <View style={styles.serverCard}>
+              {serverHealth && (
+                <View style={styles.healthBanner}>
+                  {serverHealth.status === 'ok' ? (
+                    <View style={styles.healthRow}>
+                      <CheckCircle2 size={16} color="#10B981" />
+                      <Text style={styles.healthOkText}>
+                        API Connected • Mongo: {serverHealth.mongoConnected ? 'Online' : 'In-Memory'} • AI: {serverHealth.aiProvider || (serverHealth.openaiReady ? 'OpenAI' : 'Rule Engine')}
+                      </Text>
+                    </View>
+                  ) : (
+                    <View style={styles.healthRow}>
+                      <AlertCircle size={16} color="#EF4444" />
+                      <Text style={styles.healthErrText}>
+                        Backend Offline ({serverHealth.error || 'Check server'})
+                      </Text>
+                    </View>
+                  )}
+                </View>
+              )}
+
+              <Text style={styles.inputLabel}>Server Base URL</Text>
+              <View style={styles.apiUrlRow}>
+                <TextInput
+                  style={styles.urlInput}
+                  value={customUrl}
+                  onChangeText={setCustomUrl}
+                  placeholder="http://localhost:5000"
+                  placeholderTextColor="#64748B"
+                  autoCapitalize="none"
+                />
+                <TouchableOpacity
+                  onPress={handleSaveApiUrl}
+                  style={styles.saveUrlBtn}
+                  activeOpacity={0.7}
+                >
+                  <Text style={styles.saveUrlText}>Save</Text>
+                </TouchableOpacity>
+              </View>
+              <Text style={styles.urlHint}>
+                Use your machine's LAN IP (e.g. http://192.168.1.X:5000) when testing on physical devices via Expo Go.
+              </Text>
+            </View>
           </View>
-        </View>
+        )}
+
+        {/* APP VERSION FOOTER (Tap 5 times to unlock Developer Mode) */}
+        <TouchableOpacity
+          onPress={handleVersionTap}
+          activeOpacity={0.7}
+          style={styles.versionFooter}
+        >
+          <Text style={styles.versionText}>
+            TrackIt v1.0.0 {showDevSettings ? '• 🛠️ Dev Mode Active' : ''}
+          </Text>
+          <Text style={styles.versionSub}>
+            {showDevSettings
+              ? 'Tap 5 times to conceal developer controls'
+              : 'Minimalist Progressive Overload Tracker'}
+          </Text>
+        </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>
   );
@@ -821,5 +860,27 @@ const styles = StyleSheet.create({
     color: '#0B0F17',
     fontSize: 12,
     fontWeight: '800',
+  },
+  devBadgeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  versionFooter: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 24,
+    marginTop: 8,
+  },
+  versionText: {
+    color: '#64748B',
+    fontSize: 12,
+    fontWeight: '700',
+    letterSpacing: 0.3,
+  },
+  versionSub: {
+    color: '#475569',
+    fontSize: 11,
+    marginTop: 2,
   },
 });
