@@ -4,6 +4,7 @@ const User = require('../models/User');
 const OTP = require('../models/OTP');
 const { getDBStatus } = require('../config/db');
 const { JWT_SECRET } = require('../middleware/authMiddleware');
+const { sendOTPEmail } = require('../services/emailService');
 
 // In-memory store fallback if MongoDB is not connected
 const inMemoryAuth = {
@@ -66,16 +67,28 @@ exports.sendOtp = async (req, res) => {
       inMemoryAuth.otps.set(normalizedEmail, { otp, type, expiresAt });
     }
 
-    console.log(`=========================================`);
-    console.log(`🔑 [TrackIt Auth OTP] ${type} code for: ${normalizedEmail}`);
-    console.log(`   OTP: ${otp} (Valid for 10 minutes)`);
-    console.log(`=========================================`);
+    let delivery;
+    try {
+      delivery = await sendOTPEmail(normalizedEmail, otp, type);
+    } catch (emailErr) {
+      console.error('[Resend OTP Delivery Error]:', emailErr.message);
+      return res.status(502).json({
+        error: `Could not send verification email: ${emailErr.message}`,
+      });
+    }
 
-    return res.status(200).json({
+    const payload = {
       success: true,
       message: `6-digit verification code sent to ${normalizedEmail}`,
-      devOtp: otp, // Returned for dev/testing convenience
-    });
+      provider: delivery.provider,
+    };
+
+    // Only expose devOtp locally when no email provider is configured
+    if (!delivery.sent && process.env.NODE_ENV !== 'production') {
+      payload.devOtp = otp;
+    }
+
+    return res.status(200).json(payload);
   } catch (error) {
     console.error('[Send OTP Error]:', error);
     return res.status(500).json({ error: 'Failed to send OTP code.' });
